@@ -1,0 +1,198 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "fr"
+    }
+  ],
+  "@type": "Recipe",
+  "schemaVersion": "food-interchange/0.3",
+  "name": [
+    { "@value": "Ratatouille simple", "@language": "fr" },
+    { "@value": "Simple ratatouille", "@language": "en-GB" }
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Example Cook"
+  },
+  "recipeYield": [
+    "4"
+  ],
+  "prepTime": "PT20M",
+  "cookTime": "PT45M",
+  "recipeIngredient": [
+    "2 aubergines, en dés",
+    "2 courgettes, en dés",
+    "1 poivron rouge, en dés",
+    "500 g de tomates, concassées",
+    "2 gousses d'ail, hachées",
+    "3 c. à soupe d'huile d'olive",
+    "Sel"
+  ],
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "2 aubergines, en dés", "@language": "fr" },
+        { "@value": "2 aubergines, diced", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 2
+      },
+      "description": [
+        { "@value": "en dés", "@language": "fr" },
+        { "@value": "diced", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "aubergine", "@language": "fr" },
+          { "@value": "aubergine", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "2 courgettes, en dés", "@language": "fr" },
+        { "@value": "2 courgettes, diced", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 2
+      },
+      "description": [
+        { "@value": "en dés", "@language": "fr" },
+        { "@value": "diced", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "courgette", "@language": "fr" },
+          { "@value": "courgette", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "1 poivron rouge, en dés", "@language": "fr" },
+        { "@value": "1 red pepper, diced", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1
+      },
+      "description": [
+        { "@value": "en dés", "@language": "fr" },
+        { "@value": "diced", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "poivron rouge", "@language": "fr" },
+          { "@value": "red pepper", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "500 g de tomates, concassées", "@language": "fr" },
+        { "@value": "500 g tomatoes, chopped", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 500,
+        "unitCode": "GRM"
+      },
+      "description": [
+        { "@value": "concassées", "@language": "fr" },
+        { "@value": "chopped", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "tomate", "@language": "fr" },
+          { "@value": "tomato", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "2 gousses d'ail, hachées", "@language": "fr" },
+        { "@value": "2 cloves garlic, finely chopped", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 2,
+        "unitText": [
+          { "@value": "gousse", "@language": "fr" },
+          { "@value": "clove", "@language": "en-GB" }
+        ]
+      },
+      "description": [
+        { "@value": "hachées", "@language": "fr" },
+        { "@value": "finely chopped", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "ail", "@language": "fr" },
+          { "@value": "garlic", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "3 c. à soupe d'huile d'olive", "@language": "fr" },
+        { "@value": "3 tbsp olive oil", "@language": "en-GB" }
+      ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 3,
+        "unitText": "tbsp"
+      },
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "huile d'olive", "@language": "fr" },
+          { "@value": "olive oil", "@language": "en-GB" }
+        ]
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "name": [
+        { "@value": "Sel", "@language": "fr" },
+        { "@value": "Salt", "@language": "en-GB" }
+      ],
+      "item": {
+        "@type": "Product",
+        "name": [
+          { "@value": "sel", "@language": "fr" },
+          { "@value": "salt", "@language": "en-GB" }
+        ]
+      }
+    }
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": [
+        { "@value": "Faire revenir les aubergines, les courgettes et le poivron dans l'huile pendant 15 minutes.", "@language": "fr" },
+        { "@value": "Fry the aubergines, courgettes and pepper in the oil for 15 minutes.", "@language": "en-GB" }
+      ]
+    },
+    {
+      "@type": "HowToStep",
+      "text": [
+        { "@value": "Ajouter l'ail et les tomates, saler, couvrir et laisser mijoter 30 minutes à feu doux.", "@language": "fr" },
+        { "@value": "Add the garlic and tomatoes, season with salt, cover and simmer gently for 30 minutes.", "@language": "en-GB" }
+      ]
+    }
+  ]
+}

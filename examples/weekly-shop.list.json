@@ -1,0 +1,16 @@
+{
+  "@context": [
+    "https://schema.org",
+    { "@language": "en-GB" }
+  ],
+  "@type": "ItemList",
+  "schemaVersion": "food-interchange/0.3",
+  "name": "Weekly shop",
+  "itemListElement": [
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 6}, "item": {"@type": "Product", "name": "onion"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "KGM"}, "item": {"@type": "Product", "name": "red lentils, dried"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 300, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "tahini", "brand": {"@type": "Brand", "name": "Example Foods"}}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "LTR"}, "item": {"@type": "Product", "name": "olive oil"}},
+    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "salt"}}
+  ]
+}

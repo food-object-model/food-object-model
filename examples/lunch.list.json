@@ -1,0 +1,51 @@
+{
+  "@context": [
+    "https://schema.org",
+    { "@language": "en-GB" }
+  ],
+  "@type": "ItemList",
+  "schemaVersion": "food-interchange/0.3",
+  "name": "Lunch",
+  "itemListElement": [
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "serving"
+      },
+      "item": {
+        "@type": "Recipe",
+        "@id": "https://example.com/recipes/tomato-soup",
+        "name": "Simple tomato soup"
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 2
+      },
+      "item": {
+        "@type": "Product",
+        "name": "wholemeal pitta bread"
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 50,
+        "unitCode": "GRM"
+      },
+      "item": {
+        "@type": "Product",
+        "name": "hummus",
+        "brand": {
+          "@type": "Brand",
+          "name": "Example Foods"
+        }
+      }
+    }
+  ]
+}
