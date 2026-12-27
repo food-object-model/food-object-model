@@ -1,0 +1,144 @@
+# Food Interchange Standard: draft 0.3
+
+27 December 2026
+
+The standard describes any food, and wraps it in an entry that says how much of it. Recipes, meals and shopping lists are all collections of those entries, and a recipe is itself a food, so it can sit inside another entry.
+
+## The building blocks
+
+| Block | What it is | Written as |
+| --- | --- | --- |
+| Food | A carrot, a branded jar of tahini, anything you can eat or cook with | `Product` |
+| Entry | An amount of one food | `HowToSupply`, with `requiredQuantity` and `item` |
+| Recipe | A food made from a collection of entries, plus a method | `Recipe`, with its entries in `supply` |
+| List | Any other collection of entries, such as a meal or a shopping list | `ItemList`, with its entries in `itemListElement` |
+
+An entry has the same shape wherever it appears. This one is a serving of soup, where the food is a recipe:
+
+```json
+{
+  "@type": "HowToSupply",
+  "requiredQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "serving" },
+  "item": {
+    "@type": "Recipe",
+    "@id": "https://example.com/recipes/tomato-soup",
+    "name": "Simple tomato soup"
+  }
+}
+```
+
+All of these are [existing schema.org terms](https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/schema.ttl). `HowToSupply` is an awkward name for something on a shopping list, but it is the schema.org list entry that carries a quantity, and using it avoids inventing a vocabulary.
+
+A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `food-interchange/0.3`.
+
+## Languages
+
+Every file states its language, as a [BCP 47](https://www.rfc-editor.org/info/bcp47) tag such as `en-GB`, `fr` or `ja`. All plain text in the file is in that language.
+
+```json
+"@context": ["https://schema.org", { "@language": "en-GB" }]
+```
+
+Text in another language, or in several, is written as tagged values:
+
+```json
+"name": [
+  { "@value": "tahini", "@language": "en-GB" },
+  { "@value": "tahin", "@language": "fr" },
+  { "@value": "タヒニ", "@language": "ja" }
+]
+```
+
+- A set of translations has one text per language, and includes the file's own language.
+- Translations are allowed for names, descriptions, preparations, steps, categories, equipment and unit words such as `clove`.
+- `recipeIngredient` stays in the file's language. A translated ingredient line goes in the `name` of the matching entry.
+- `tsp`, `tbsp`, `serving` and the unit codes are codes, so they are never translated. An app shows its own word for them.
+- Names of people and brands are not translated.
+- A recipe or food included inside another file can state a different language with its own `@context`, such as `{ "@language": "fr" }`.
+- An app shows the reader's language if it is there, and otherwise the file's own.
+- A file in one language should use plain text, because simple recipe apps may not understand tagged values.
+
+## Identifying a food
+
+Every food has a `name`. The more precisely it is identified, the more an app can do with it.
+
+| Identified by | Field | What it allows |
+| --- | --- | --- |
+| Barcode | `gtin14`, padded to 14 digits | One exact product |
+| Food database code | `identifier`, with `cofid`, `fdc` or `foodon` | One generic food, such as raw carrot |
+| Brand and name | `brand` and `name` | A likely match, for the user to confirm |
+| Name only | `name` | A search |
+
+A recipe is identified by its web address in `@id`. Inside another entry, it is either included whole or given as a name and address.
+
+## Nutrition of a food
+
+A food can carry its nutrients in `additionalProperty`. Each value has an [INFOODS](https://www.fao.org/infoods/infoods/standards-guidelines/food-component-identifiers-tagnames/en/) code, is given per 100 g or 100 ml, and must name its source.
+
+```json
+{
+  "@type": "PropertyValue",
+  "propertyID": "infoods:FAT",
+  "name": "Fat",
+  "value": 5,
+  "unitCode": "GRM",
+  "valueReference": { "@type": "QuantitativeValue", "value": 100, "unitCode": "GRM" },
+  "subjectOf": { "@type": "CreativeWork", "name": "Manufacturer label", "datePublished": "2026-12-01" }
+}
+```
+
+A recipe's nutrition is always calculated from its foods. It can be included only when every ingredient has a barcode or food code, or is a linked recipe.
+
+## Amounts
+
+- `value` is a number. A range uses `minValue` and `maxValue`.
+- Metric amounts use `unitCode`: `GRM`, `KGM`, `MLT` or `LTR`.
+- Other amounts use `unitText`: `tsp` (5 ml), `tbsp` (15 ml), `serving`, or a word such as `clove` or `slice`. An amount never has both.
+- A whole item, such as 2 onions, has only a `value`. Salt to taste has no `requiredQuantity`.
+- Cups, ounces, pounds and pints are converted to metric, because cups and pints differ between countries.
+- Tins and packs of a known size give their total weight: two 400 g tins are 800 `GRM`.
+- Preparation, such as `finely chopped`, goes in the entry's `description`, because it describes this use of the food and not the food itself.
+
+## Recipe fields
+
+| Field | Required | Holds |
+| --- | --- | --- |
+| `name` | Yes | The recipe's name |
+| `recipeYield` | Yes | A list: the number of servings as digits in quotes, then an optional description such as `12 muffins` |
+| `recipeIngredient` | Yes | Ingredient lines as a person would read them, which existing recipe apps look for |
+| `supply` | Yes | The same ingredients as entries, in the same order |
+| `recipeInstructions` | Yes | Steps (`HowToStep`), optionally grouped into named parts (`HowToSection`) |
+| `author`, `description`, `recipeCategory`, `recipeCuisine` | No | Credit and descriptive text |
+| `prepTime`, `cookTime`, `totalTime` | No | Durations such as `PT25M` |
+| `dateCreated`, `dateModified` | No | Dates such as `2026-12-27` |
+| `isBasedOn`, `image` | No | Web addresses of the original recipe and a photo |
+| `tool` | No | List of equipment names |
+
+## Rules for writers and readers
+
+**Writers** (people, apps and AI assistants)
+
+- Never guess a barcode, a food code or a nutrition figure. A plain name is enough.
+- Do not claim that a food is safe for an allergy.
+- Credit the source when a recipe is adapted, and write the method in your own words.
+
+**Readers** (apps that open a file)
+
+- Ignore fields they do not recognise, so later versions can add to the format.
+- Ask the user to confirm any uncertain food match.
+- Accept ordinary schema.org recipes with no `supply`, and treat their ingredients as text still to be interpreted.
+
+## Checking a file
+
+The six example files (three recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
+
+## Open decisions
+
+- [ ] Final name for the standard. The working name appears in every file through `schemaVersion`.
+
+## Left for later versions
+
+- Diary entries: who ate a list or entry, and when
+- The weight of one item or serving of a food, so that 2 onions can become grams
+- Marking ingredients as optional, or as belonging to one part of the dish, in the data as well as the text
+- Linking each step to the ingredients it uses
