@@ -82,6 +82,11 @@ class CheckFood(unittest.TestCase):
             with self.subTest(name):
                 self.check(base, change, False)
 
+    def test_readme_example_is_the_soup_file(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        blocks = [b.split("```")[0] for b in readme.split("```json\n")[1:]]
+        self.assertIn(SOUP, [json.loads(b) for b in blocks])
+
 
 if __name__ == "__main__":
     unittest.main()

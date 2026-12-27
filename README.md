@@ -23,6 +23,72 @@ The standard describes any food, and wraps it in an entry that says how much of 
 
 The plan is a family of modules that can be adopted separately: Product, Nutrition, Recipe, List and Diary. Diary is not drafted yet. The reasons behind the design are in [docs/decisions.md](docs/decisions.md).
 
+## Write a recipe file
+
+This section is enough for a person, an app or an AI assistant to write a valid recipe. [spec.md](spec.md) has the full rules, including foods, meals, shopping lists and translations. A complete recipe looks like this:
+
+```json
+{
+  "@context": [
+    "https://schema.org",
+    { "@language": "en-GB" }
+  ],
+  "@type": "Recipe",
+  "schemaVersion": "food-interchange/0.3",
+  "name": "Simple tomato soup",
+  "author": {
+    "@type": "Person",
+    "name": "Example Cook"
+  },
+  "recipeYield": [
+    "4"
+  ],
+  "prepTime": "PT10M",
+  "cookTime": "PT25M",
+  "recipeIngredient": [
+    "1 tbsp olive oil",
+    "2 onions, finely chopped",
+    "2 x 400 g tins chopped tomatoes",
+    "500 ml vegetable stock",
+    "Salt, to taste"
+  ],
+  "supply": [
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tbsp"}, "item": {"@type": "Product", "name": "olive oil"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 2}, "description": "finely chopped", "item": {"@type": "Product", "name": "onion"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 800, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "chopped tomatoes, tinned"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 500, "unitCode": "MLT"}, "item": {"@type": "Product", "name": "vegetable stock"}},
+    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "salt"}}
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Heat the oil in a large pan and cook the onions gently for 10 minutes, until soft."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add the tomatoes and stock, bring to the boil, then simmer for 15 minutes."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Blend until smooth and season with salt to taste."
+    }
+  ]
+}
+```
+
+1. Always include `@context`, `@type`, `schemaVersion`, `name`, `recipeYield`, `recipeIngredient`, `supply` and `recipeInstructions`. Copy `@type` and `schemaVersion` exactly.
+2. Set `@language` to the language the recipe is written in, such as `en-GB` or `fr`.
+3. `recipeYield` is a list. Its first entry is the number of servings, as digits in quotes.
+4. `recipeIngredient` is the ingredient list as a person would read it. `supply` is the same list as data, with the same number of entries in the same order.
+5. In each `supply` entry, `item` names only the food. Preparation goes in `description`, and the amount goes in `requiredQuantity`. Leave out `requiredQuantity` for amounts such as "to taste".
+6. `value` is a number, such as `0.5`. A range uses `minValue` and `maxValue` instead.
+7. Grams, kilograms, millilitres and litres use `unitCode`: `GRM`, `KGM`, `MLT` or `LTR`. Other units use `unitText`: `tsp`, `tbsp`, or a singular word such as `clove`. Never use both. Whole items, such as 2 onions, have only a `value`.
+8. Convert cups, ounces, pounds and pints to grams or millilitres. Give the total weight of tins and packs.
+9. Times are written like `PT25M` or `PT1H30M`. Leave out a time that is not known.
+10. Never guess. Leave out nutrition figures, barcodes and food codes unless a real source gives them, and ask for the number of servings if it is missing. Never claim that a recipe is safe for an allergy.
+
+Save the file as `name-of-recipe.recipe.json`.
+
 ## What's here
 
 - [spec.md](spec.md): the draft specification.
