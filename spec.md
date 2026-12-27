@@ -97,7 +97,27 @@ A recipe's nutrition is always calculated from its foods. It can be included onl
 - A whole item, such as 2 onions, has only a `value`. Salt to taste has no `requiredQuantity`.
 - Cups, ounces, pounds and pints are converted to metric, because cups and pints differ between countries.
 - Tins and packs of a known size give their total weight: two 400 g tins are 800 `GRM`.
+- If liquid is drained off before use, as with tinned beans, the amount is still the total weight, and `valueReference` gives the drained weight (see below).
 - Preparation, such as `finely chopped`, goes in the entry's `description`, because it describes this use of the food and not the food itself.
+
+### Drained weight
+
+A 400 g tin of chickpeas holds about 240 g of chickpeas. The total weight is what a shopper buys, and the drained weight is what goes in the dish, so an amount can hold both:
+
+```json
+"requiredQuantity": {
+  "@type": "QuantitativeValue",
+  "value": 400,
+  "unitCode": "GRM",
+  "valueReference": { "@type": "PropertyValue", "propertyID": "drainedWeight", "value": 240, "unitCode": "GRM" }
+}
+```
+
+- The drained weight is for the whole amount, so two of these tins are 800 `GRM` with a drained weight of 480 `GRM`.
+- Take the drained weight from the label. If it is not known, leave out its `value` and `unitCode`, and never guess. What is left still says that the liquid is drained off.
+- Without a `valueReference`, the whole amount is used, as with chopped tomatoes.
+- Shopping lists use the total weight. Nutrition uses the drained weight, so a recipe cannot include nutrition while a drained weight is unknown.
+- An app that changes the number of servings scales both weights.
 
 ## Recipe fields
 
@@ -130,7 +150,7 @@ A recipe's nutrition is always calculated from its foods. It can be included onl
 
 ## Checking a file
 
-The six example files (three recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
+The seven example files (four recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
 
 ## Open decisions
 
