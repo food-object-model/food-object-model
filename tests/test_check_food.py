@@ -17,12 +17,23 @@ SOUP = load("tomato-soup.recipe.json")
 TAHINI = load("tahini.food.json")
 LUNCH = load("lunch.list.json")
 RATATOUILLE = load("ratatouille.recipe.json")
+CHICKPEAS = load("chickpeas-and-spinach.recipe.json")
 EMBEDDED_RATATOUILLE = {k: v for k, v in RATATOUILLE.items() if k not in ("@context", "schemaVersion")}
 EMBEDDED_SOUP = {k: v for k, v in SOUP.items() if k not in ("@context", "schemaVersion")}
 
 
 def amount(recipe):
     return recipe["supply"][0]["requiredQuantity"]
+
+
+def drained(recipe):
+    return amount(recipe)["valueReference"]
+
+
+def identify_all(recipe):
+    for entry in recipe["supply"]:
+        entry["item"]["identifier"] = [{"@type": "PropertyValue", "propertyID": "cofid", "value": "1"}]
+    recipe["nutrition"] = {"@type": "NutritionInformation"}
 
 
 class CheckFood(unittest.TestCase):
@@ -43,6 +54,8 @@ class CheckFood(unittest.TestCase):
             "embedded recipe in its own language": (LUNCH, lambda d: d["itemListElement"][0].update(
                 item={"@context": {"@language": "fr"}, **EMBEDDED_RATATOUILLE})),
             "name in another language": (SOUP, lambda d: d.update(name={"@value": "Gazpacho", "@language": "es"})),
+            "drained weight not known": (CHICKPEAS, lambda d: (drained(d).pop("value"), drained(d).pop("unitCode"))),
+            "nutrition with a known drained weight": (CHICKPEAS, identify_all),
             "unknown property": (TAHINI, lambda d: d.update(color="white")),
         }
         for name, (base, change) in cases.items():
@@ -76,6 +89,10 @@ class CheckFood(unittest.TestCase):
             "translations without the file's language": (TAHINI, lambda d: d["name"].pop(0)),
             "embedded French-only names in an English file": (LUNCH, lambda d: d["itemListElement"][1]["item"].update(
                 name=[{"@value": "pain pita", "@language": "fr"}])),
+            "drained weight above the total": (CHICKPEAS, lambda d: drained(d).update(value=1, unitCode="KGM")),
+            "drained weight without a unit": (CHICKPEAS, lambda d: drained(d).pop("unitCode")),
+            "nutrition with an unknown drained weight": (CHICKPEAS, lambda d: (
+                identify_all(d), drained(d).pop("value"), drained(d).pop("unitCode"))),
             "unknown type": (SOUP, lambda d: d.update({"@type": "Food"})),
         }
         for name, (base, change) in cases.items():

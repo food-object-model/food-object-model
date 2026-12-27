@@ -7,6 +7,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 SCHEMA = json.loads((pathlib.Path(__file__).parent / "schema" / "food.schema.json").read_text(encoding="utf-8"))
+GRAMS = {"GRM": 1, "KGM": 1000}
 
 
 def gtin_ok(code):
@@ -18,6 +19,13 @@ def identified(item):
     if item["@type"] == "Product":
         return bool(item.get("gtin14") or item.get("identifier"))
     return all(identified(e["item"]) for e in item["supply"]) if "supply" in item else True
+
+
+def drained_unknown(entry):
+    drained = entry.get("requiredQuantity", {}).get("valueReference")
+    if drained is not None and "value" not in drained:
+        return True
+    return any(drained_unknown(e) for e in entry["item"].get("supply", []))
 
 
 def check(thing, where, found):
@@ -32,10 +40,17 @@ def check(thing, where, found):
             found.append(f"{where}: recipeIngredient and supply must have the same number of entries, in the same order")
         if "nutrition" in thing and not all(identified(e["item"]) for e in entries):
             found.append(f"{where}: nutrition is only allowed when every ingredient has a food code or barcode")
+        if "nutrition" in thing and any(drained_unknown(e) for e in entries):
+            found.append(f"{where}: nutrition is not allowed while a drained weight is unknown")
     else:
         entries = thing["itemListElement"]
     for i, entry in enumerate(entries):
         q = entry.get("requiredQuantity", {})
+        drained = q.get("valueReference", {})
+        total = q.get("value", q.get("minValue"))
+        if "value" in drained and q.get("unitCode") in GRAMS and (
+                drained["value"] * GRAMS[drained["unitCode"]] >= total * GRAMS[q["unitCode"]]):
+            found.append(f"{where} entry {i + 1}: the drained weight must be less than the total weight")
         if "minValue" in q and q["minValue"] >= q["maxValue"]:
             found.append(f"{where} entry {i + 1}: minValue must be less than maxValue")
         check(entry["item"], f"{where} entry {i + 1}", found)

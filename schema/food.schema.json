@@ -162,6 +162,9 @@
               }
             }
           ]
+        },
+        "valueReference": {
+          "$ref": "#/$defs/drainedWeight"
         }
       },
       "not": {
@@ -702,6 +705,40 @@
           }
         }
       ]
+    },
+    "drainedWeight": {
+      "description": "Says that the amount includes liquid that is drained off. The value is the weight left after draining, and is left out when it is not known.",
+      "type": "object",
+      "required": [
+        "@type",
+        "propertyID"
+      ],
+      "properties": {
+        "@type": {
+          "const": "PropertyValue"
+        },
+        "propertyID": {
+          "const": "drainedWeight"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "GRM",
+            "KGM"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "value": [
+          "unitCode"
+        ],
+        "unitCode": [
+          "value"
+        ]
+      }
     }
   }
 }

@@ -83,7 +83,7 @@ This section is enough for a person, an app or an AI assistant to write a valid 
 5. In each `supply` entry, `item` names only the food. Preparation goes in `description`, and the amount goes in `requiredQuantity`. Leave out `requiredQuantity` for amounts such as "to taste".
 6. `value` is a number, such as `0.5`. A range uses `minValue` and `maxValue` instead.
 7. Grams, kilograms, millilitres and litres use `unitCode`: `GRM`, `KGM`, `MLT` or `LTR`. Other units use `unitText`: `tsp`, `tbsp`, or a singular word such as `clove`. Never use both. Whole items, such as 2 onions, have only a `value`.
-8. Convert cups, ounces, pounds and pints to grams or millilitres. Give the total weight of tins and packs.
+8. Convert cups, ounces, pounds and pints to grams or millilitres. Give the total weight of tins and packs. If the liquid is drained off, as with tinned beans, add `"valueReference": { "@type": "PropertyValue", "propertyID": "drainedWeight", "value": 240, "unitCode": "GRM" }` inside `requiredQuantity`, with the drained weight from the label. If that weight is not known, leave out its `value` and `unitCode`.
 9. Times are written like `PT25M` or `PT1H30M`. Leave out a time that is not known.
 10. Never guess. Leave out nutrition figures, barcodes and food codes unless a real source gives them, and ask for the number of servings if it is missing. Never claim that a recipe is safe for an allergy.
 
@@ -93,7 +93,7 @@ Save the file as `name-of-recipe.recipe.json`.
 
 - [spec.md](spec.md): the draft specification.
 - [schema/food.schema.json](schema/food.schema.json): the JSON Schema.
-- [examples/](examples): three recipes (one in French and English), a food, a meal and a shopping list.
+- [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
 
 ## Check a file

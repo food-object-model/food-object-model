@@ -1,0 +1,59 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "Recipe",
+  "schemaVersion": "food-interchange/0.3",
+  "name": "Chickpeas and spinach",
+  "description": "A Spanish dish of chickpeas and spinach with garlic, cumin and paprika.",
+  "author": {
+    "@type": "Person",
+    "name": "Example Cook"
+  },
+  "recipeYield": [
+    "4"
+  ],
+  "prepTime": "PT10M",
+  "cookTime": "PT25M",
+  "recipeIngredient": [
+    "2 x 400 g tins chickpeas, drained",
+    "400 g spinach",
+    "3 tbsp olive oil",
+    "4 cloves garlic, sliced",
+    "1 x 400 g tin chopped tomatoes",
+    "1 tsp ground cumin",
+    "1 tsp smoked paprika",
+    "Salt, to taste"
+  ],
+  "supply": [
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 800, "unitCode": "GRM", "valueReference": {"@type": "PropertyValue", "propertyID": "drainedWeight", "value": 480, "unitCode": "GRM"}}, "description": "drained", "item": {"@type": "Product", "name": "chickpeas, tinned"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 400, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "spinach"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 3, "unitText": "tbsp"}, "item": {"@type": "Product", "name": "olive oil"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 4, "unitText": "clove"}, "description": "sliced", "item": {"@type": "Product", "name": "garlic"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 400, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "chopped tomatoes, tinned"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tsp"}, "item": {"@type": "Product", "name": "ground cumin"}},
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tsp"}, "item": {"@type": "Product", "name": "smoked paprika"}},
+    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "salt"}}
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Heat the oil in a large pan and cook the garlic gently for 2 minutes, then stir in the cumin and paprika."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add the tomatoes and simmer for 10 minutes, until thick."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add the drained chickpeas and simmer for 10 minutes."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Stir in the spinach until it wilts, then season with salt to taste."
+    }
+  ]
+}
