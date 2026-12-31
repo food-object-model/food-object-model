@@ -30,6 +30,10 @@ def drained(recipe):
     return amount(recipe)["valueReference"]
 
 
+def as_0_3(data):
+    data["schemaVersion"] = "food-interchange/0.3"
+
+
 def identify_all(recipe):
     for entry in recipe["supply"]:
         entry["item"]["identifier"] = [{"@type": "PropertyValue", "propertyID": "cofid", "value": "1"}]
@@ -56,6 +60,11 @@ class CheckFood(unittest.TestCase):
             "name in another language": (SOUP, lambda d: d.update(name={"@value": "Gazpacho", "@language": "es"})),
             "drained weight not known": (CHICKPEAS, lambda d: (drained(d).pop("value"), drained(d).pop("unitCode"))),
             "nutrition with a known drained weight": (CHICKPEAS, identify_all),
+            "0.3 file": (SOUP, as_0_3),
+            "0.3 file, where a drained weight has no meaning": (CHICKPEAS, lambda d: (
+                as_0_3(d), identify_all(d), drained(d).update(value=1, unitCode="KGM"))),
+            "0.3 file with an unknown drained weight": (CHICKPEAS, lambda d: (
+                as_0_3(d), identify_all(d), drained(d).pop("value"), drained(d).pop("unitCode"))),
             "unknown property": (TAHINI, lambda d: d.update(color="white")),
         }
         for name, (base, change) in cases.items():
@@ -81,7 +90,11 @@ class CheckFood(unittest.TestCase):
             "nutrient without a source": (TAHINI, lambda d: d["additionalProperty"][0].pop("subjectOf")),
             "nutrient per serving": (TAHINI, lambda d: d["additionalProperty"][0]["valueReference"].update(value=30)),
             "wrong barcode check digit": (TAHINI, lambda d: d.update(gtin14="05000000000001")),
-            "another version": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.2")),
+            "version before 0.3": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.2")),
+            "version not released": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.5")),
+            "0.3 file with a backwards range": (SOUP, lambda d: (
+                as_0_3(d), amount(d).pop("value"), amount(d).update(minValue=3, maxValue=2))),
+            "0.3 file with cups": (SOUP, lambda d: (as_0_3(d), amount(d).update(unitText="cup"))),
             "no language": (SOUP, lambda d: d.update({"@context": "https://schema.org"})),
             "language as a word": (SOUP, lambda d: d["@context"][1].update({"@language": "English"})),
             "translation without a language": (TAHINI, lambda d: d["name"][1].pop("@language")),

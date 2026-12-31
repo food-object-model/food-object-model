@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "food-interchange/0.3",
+  "schemaVersion": "food-interchange/0.4",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",
