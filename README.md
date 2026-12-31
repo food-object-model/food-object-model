@@ -106,6 +106,8 @@ python3 check_food.py examples/*.json
 
 Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3 or 0.4.
 
+[spec.md](spec.md) defines the standard. If the checker disagrees with it, the spec is right.
+
 ## Licence
 
 [Apache License 2.0](LICENSE). Anyone can use, implement and adapt the standard, including commercially.
