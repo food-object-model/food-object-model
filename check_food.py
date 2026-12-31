@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Check food, recipe and list files against draft 0.3. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
+"""Check food, recipe and list files against draft 0.4, or 0.3 if they say so. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
 import json
 import pathlib
 import sys
 
 from jsonschema import Draft202012Validator
 
-SCHEMA = json.loads((pathlib.Path(__file__).parent / "schema" / "food.schema.json").read_text(encoding="utf-8"))
+LATEST = "food-interchange/0.4"
+SCHEMAS = {version: json.loads((pathlib.Path(__file__).parent / "schema" / name).read_text(encoding="utf-8"))
+           for version, name in {LATEST: "food.schema.json", "food-interchange/0.3": "food-0.3.schema.json"}.items()}
 GRAMS = {"GRM": 1, "KGM": 1000}
 
 
@@ -28,7 +30,8 @@ def drained_unknown(entry):
     return any(drained_unknown(e) for e in entry["item"].get("supply", []))
 
 
-def check(thing, where, found):
+def check(thing, where, found, version):
+    has_drained_weight = version != "food-interchange/0.3"  # 0.3 ignores valueReference in an amount
     kind = thing["@type"]
     if kind == "Product":
         if "gtin14" in thing and not gtin_ok(thing["gtin14"]):
@@ -40,20 +43,20 @@ def check(thing, where, found):
             found.append(f"{where}: recipeIngredient and supply must have the same number of entries, in the same order")
         if "nutrition" in thing and not all(identified(e["item"]) for e in entries):
             found.append(f"{where}: nutrition is only allowed when every ingredient has a food code or barcode")
-        if "nutrition" in thing and any(drained_unknown(e) for e in entries):
+        if has_drained_weight and "nutrition" in thing and any(drained_unknown(e) for e in entries):
             found.append(f"{where}: nutrition is not allowed while a drained weight is unknown")
     else:
         entries = thing["itemListElement"]
     for i, entry in enumerate(entries):
         q = entry.get("requiredQuantity", {})
-        drained = q.get("valueReference", {})
+        drained = q.get("valueReference", {}) if has_drained_weight else {}
         total = q.get("value", q.get("minValue"))
         if "value" in drained and q.get("unitCode") in GRAMS and (
                 drained["value"] * GRAMS[drained["unitCode"]] >= total * GRAMS[q["unitCode"]]):
             found.append(f"{where} entry {i + 1}: the drained weight must be less than the total weight")
         if "minValue" in q and q["minValue"] >= q["maxValue"]:
             found.append(f"{where} entry {i + 1}: minValue must be less than maxValue")
-        check(entry["item"], f"{where} entry {i + 1}", found)
+        check(entry["item"], f"{where} entry {i + 1}", found, version)
 
 
 def check_languages(node, language, where, found):
@@ -79,9 +82,12 @@ def check_languages(node, language, where, found):
 
 
 def problems(data):
-    found = [f"{e.json_path}: {e.message}" for e in Draft202012Validator(SCHEMA).iter_errors(data)]
+    version = data.get("schemaVersion") if isinstance(data, dict) else None
+    if not isinstance(version, str) or version not in SCHEMAS:
+        version = LATEST
+    found = [f"{e.json_path}: {e.message}" for e in Draft202012Validator(SCHEMAS[version]).iter_errors(data)]
     if not found:
-        check(data, "file", found)
+        check(data, "file", found, version)
         check_languages(data, None, "$", found)
     return found
 

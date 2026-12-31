@@ -2,7 +2,7 @@
 
 A free, open standard for moving food data between apps, recipe creators, supermarkets and health platforms. "Food Interchange Standard" is a working name.
 
-**Status: early draft (0.3).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Status: early draft (0.4).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
@@ -34,7 +34,7 @@ This section is enough for a person, an app or an AI assistant to write a valid 
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "food-interchange/0.3",
+  "schemaVersion": "food-interchange/0.4",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",
@@ -92,7 +92,8 @@ Save the file as `name-of-recipe.recipe.json`.
 ## What's here
 
 - [spec.md](spec.md): the draft specification.
-- [schema/food.schema.json](schema/food.schema.json): the JSON Schema.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version, and whether older files are still valid.
+- [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.4. The schema for 0.3 is [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
 - [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
 
@@ -102,6 +103,8 @@ Save the file as `name-of-recipe.recipe.json`.
 pip install jsonschema
 python3 check_food.py examples/*.json
 ```
+
+Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3 or 0.4.
 
 ## Licence
 

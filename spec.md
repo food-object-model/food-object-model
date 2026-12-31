@@ -1,6 +1,6 @@
-# Food Interchange Standard: draft 0.3
+# Food Interchange Standard: draft 0.4
 
-27 December 2026
+31 December 2026
 
 The standard describes any food, and wraps it in an entry that says how much of it. Recipes, meals and shopping lists are all collections of those entries, and a recipe is itself a food, so it can sit inside another entry.
 
@@ -29,7 +29,7 @@ An entry has the same shape wherever it appears. This one is a serving of soup, 
 
 All of these are [existing schema.org terms](https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/schema.ttl). `HowToSupply` is an awkward name for something on a shopping list, but it is the schema.org list entry that carries a quantity, and using it avoids inventing a vocabulary.
 
-A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `food-interchange/0.3`.
+A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `food-interchange/0.4`.
 
 ## Languages
 
@@ -151,6 +151,8 @@ A 400 g tin of chickpeas holds about 240 g of chickpeas. The total weight is wha
 ## Checking a file
 
 The seven example files (four recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
+
+The checker also accepts files marked `food-interchange/0.3`, and checks them against the rules of 0.3. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Open decisions
 

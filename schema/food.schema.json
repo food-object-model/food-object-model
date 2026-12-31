@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Food Interchange Standard, draft 0.3",
+  "title": "Food Interchange Standard, draft 0.4",
   "description": "Foods, amounts of foods, recipes and food lists, using only schema.org terms. Readers must ignore unknown properties.",
   "type": "object",
   "required": [
@@ -23,7 +23,7 @@
       ]
     },
     "schemaVersion": {
-      "const": "food-interchange/0.3"
+      "const": "food-interchange/0.4"
     },
     "@type": {
       "enum": [
