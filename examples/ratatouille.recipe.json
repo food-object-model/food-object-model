@@ -6,7 +6,7 @@
     }
   ],
   "@type": "Recipe",
-  "schemaVersion": "food-interchange/0.3",
+  "schemaVersion": "food-interchange/0.4",
   "name": [
     { "@value": "Ratatouille simple", "@language": "fr" },
     { "@value": "Simple ratatouille", "@language": "en-GB" }
