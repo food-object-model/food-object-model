@@ -1,0 +1,52 @@
+name: Tag version
+# After Check passes on main, tag the current version (such as v0.4) if it has
+# no tag yet. The tag goes on the commit that released the version, which may
+# be older than the latest commit. Existing tags are never moved.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency: tag-version
+jobs:
+  tag:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - name: Tag the version if it is new
+        shell: bash
+        run: |
+          # Print a commit's version, or nothing unless the spec, checker and changelog agree.
+          version_at() {
+            local spec checker changelog
+            spec=$(git show "$1:spec.md" 2>/dev/null | sed -nE '1s/^# .*: draft ([0-9]+(\.[0-9]+)+)$/\1/p') || true
+            checker=$(git show "$1:check_food.py" 2>/dev/null | sed -nE 's/^LATEST = "food-interchange\/(.+)"$/\1/p') || true
+            changelog=$(git show "$1:CHANGELOG.md" 2>/dev/null | sed -nE 's/^## ([0-9.]+) .*/\1/p' | sed -n 1p) || true
+            if [[ "$spec" == "$checker" && "$spec" == "$changelog" ]]; then echo "$spec"; fi
+          }
+
+          version=$(version_at HEAD)
+          if [[ -z "$version" ]]; then
+            echo "::error::spec.md, check_food.py and CHANGELOG.md do not give the same version, so nothing was tagged."
+            exit 1
+          fi
+          tag="v$version"
+          if [[ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]]; then
+            echo "$tag already exists."
+            exit 0
+          fi
+
+          # Go back to the first commit on main with this version.
+          release=$(git rev-parse HEAD)
+          for commit in $(git rev-list --first-parent HEAD); do
+            [[ "$(version_at "$commit")" == "$version" ]] || break
+            release=$commit
+          done
+          git push origin "$release:refs/tags/$tag"
+          echo "Tagged $release as $tag."
