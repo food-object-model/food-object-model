@@ -1,6 +1,6 @@
-# Food Interchange Standard — Decisions to Date
+# Food Data Interchange Format: decisions to date
 
-As of 8 November 2026
+As of 31 December 2026
 
 ## Purpose and principles
 
@@ -28,7 +28,7 @@ Product data supplied by the manufacturer takes priority, with generic core food
 
 ## Naming
 
-"Food Interchange Standard" is the working name. The final name and initialism are not chosen yet. These rules are agreed:
+The name is **Food Data Interchange Format**, or **FDIF**. It was chosen on 31 December 2026 and first used in version 0.5. "Food Interchange Standard" was the working name until then. The name follows these rules:
 
 - The umbrella name centres on **food**, not nutrition. Nutrition becomes one module within it.
 - The standard gets its own name, separate from the app, so adopters don't see it as one vendor's format.
@@ -39,7 +39,7 @@ Product data supplied by the manufacturer takes priority, with generic core food
 
 Ruled out: FDX (Financial Data Exchange), OFX (Open Financial Exchange), PFF (Outlook's Personal Folder File), GFI (Good Food Institute, same domain).
 
-Candidates not yet fully checked: **Universal Food Interchange (UFI)** and **Common Food Interchange (CFI)**.
+Also considered: **Universal Food Interchange (UFI)**, which clashes with the [unique formula identifier](https://en.wikipedia.org/wiki/Unique_formula_identifier) printed on hazardous products in Europe, and **Common Food Interchange (CFI)**.
 
 ## Format and technical approach
 
@@ -80,11 +80,12 @@ The repository holds:
 
 ## Open questions
 
-- [ ] Choose the name and initialism, and check it within food, health and retail
+- [x] Choose the name and initialism: Food Data Interchange Format (FDIF)
+- [ ] Check the name for trademarks and web domains
 - [ ] Read the Data Food Consortium standard: what it models and where it stops
 - [ ] Decide how the standard covers supermarkets, given the Data Food Consortium's focus on local producers
 - [x] Choose licences for the spec and the code: Apache License 2.0 for everything
-- [ ] Decide how the standard is governed and how changes are proposed
+- [x] Decide how the standard is governed and how changes are proposed: see [CONTRIBUTING.md](../CONTRIBUTING.md#who-decides)
 
 ## Sources
 

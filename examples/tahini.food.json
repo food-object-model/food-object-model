@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Product",
-  "schemaVersion": "food-interchange/0.4",
+  "schemaVersion": "fdif/0.5",
   "name": [
     { "@value": "tahini", "@language": "en-GB" },
     { "@value": "tahin", "@language": "fr" },

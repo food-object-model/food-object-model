@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Food Interchange Standard, draft 0.4",
+  "title": "Food Data Interchange Format, draft 0.5",
   "description": "Foods, amounts of foods, recipes and food lists, using only schema.org terms. Readers must ignore unknown properties.",
   "type": "object",
   "required": [
@@ -23,7 +23,7 @@
       ]
     },
     "schemaVersion": {
-      "const": "food-interchange/0.4"
+      "const": "fdif/0.5"
     },
     "@type": {
       "enum": [
@@ -127,28 +127,7 @@
             {
               "$ref": "#/$defs/text",
               "not": {
-                "enum": [
-                  "g",
-                  "gram",
-                  "grams",
-                  "kg",
-                  "ml",
-                  "l",
-                  "litre",
-                  "cup",
-                  "cups",
-                  "oz",
-                  "ounce",
-                  "ounces",
-                  "lb",
-                  "pound",
-                  "pounds",
-                  "pint",
-                  "teaspoon",
-                  "teaspoons",
-                  "tablespoon",
-                  "tablespoons"
-                ]
+                "$ref": "#/$defs/unitTextNotAllowed"
               }
             },
             {
@@ -384,15 +363,7 @@
           }
         },
         "nutrition": {
-          "type": "object",
-          "required": [
-            "@type"
-          ],
-          "properties": {
-            "@type": {
-              "const": "NutritionInformation"
-            }
-          }
+          "$ref": "#/$defs/recipeNutrition"
         },
         "@id": {
           "$ref": "#/$defs/url"
@@ -739,6 +710,191 @@
           "value"
         ]
       }
+    },
+    "unitTextNotAllowed": {
+      "description": "Units that are converted or written another way. The checker also finds them in capitals, with full stops and in tagged text.",
+      "enum": [
+        "mg",
+        "milligram",
+        "milligrams",
+        "g",
+        "gram",
+        "grams",
+        "gramme",
+        "grammes",
+        "kg",
+        "kgs",
+        "kilo",
+        "kilos",
+        "kilogram",
+        "kilograms",
+        "kilogramme",
+        "kilogrammes",
+        "ml",
+        "millilitre",
+        "millilitres",
+        "milliliter",
+        "milliliters",
+        "cl",
+        "centilitre",
+        "centilitres",
+        "centiliter",
+        "centiliters",
+        "dl",
+        "decilitre",
+        "decilitres",
+        "deciliter",
+        "deciliters",
+        "l",
+        "litre",
+        "litres",
+        "liter",
+        "liters",
+        "cup",
+        "cups",
+        "oz",
+        "ounce",
+        "ounces",
+        "lb",
+        "lbs",
+        "pound",
+        "pounds",
+        "pt",
+        "pint",
+        "pints",
+        "qt",
+        "quart",
+        "quarts",
+        "gal",
+        "gallon",
+        "gallons",
+        "teaspoon",
+        "teaspoons",
+        "tsps",
+        "tablespoon",
+        "tablespoons",
+        "tbsps",
+        "fl oz",
+        "fluid ounce",
+        "fluid ounces"
+      ]
+    },
+    "recipeNutrition": {
+      "description": "Figures for one serving, calculated from the ingredients. A figure that is not known is left out.",
+      "type": "object",
+      "required": [
+        "@type"
+      ],
+      "properties": {
+        "@type": {
+          "const": "NutritionInformation"
+        },
+        "servingSize": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? (g|ml)$"
+        },
+        "calories": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? kcal$"
+        },
+        "fatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "saturatedFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "unsaturatedFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "transFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "carbohydrateContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "sugarContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "fiberContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "proteinContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "sodiumContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? mg$"
+        },
+        "cholesterolContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? mg$"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "calories"
+          ]
+        },
+        {
+          "required": [
+            "fatContent"
+          ]
+        },
+        {
+          "required": [
+            "saturatedFatContent"
+          ]
+        },
+        {
+          "required": [
+            "unsaturatedFatContent"
+          ]
+        },
+        {
+          "required": [
+            "transFatContent"
+          ]
+        },
+        {
+          "required": [
+            "carbohydrateContent"
+          ]
+        },
+        {
+          "required": [
+            "sugarContent"
+          ]
+        },
+        {
+          "required": [
+            "fiberContent"
+          ]
+        },
+        {
+          "required": [
+            "proteinContent"
+          ]
+        },
+        {
+          "required": [
+            "sodiumContent"
+          ]
+        },
+        {
+          "required": [
+            "cholesterolContent"
+          ]
+        }
+      ]
     }
   }
 }
