@@ -62,6 +62,7 @@ The **Data Food Consortium** is the closest existing work, and the standard shou
 | --- | --- |
 | [Data Food Consortium](https://github.com/datafoodconsortium/standard) | Complement it: reuse its terms where they overlap (Product, ordering), stay out of its scope, no formal partnership needed |
 | schema.org Recipe | Reference it; recipe sites already publish it in JSON-LD |
+| [FoodJSON](https://foodjson.org) | A similar open format for foods, recipes and diaries: see [How it compares](../README.md#how-it-compares) |
 | GS1 | Owns barcodes and the product data supermarkets exchange; study before designing Product |
 | Open Food Facts | Open food database; study its data model |
 | HL7 FHIR | Healthcare interoperability standard with nutrition resources; study for Nutrition and Diary |
@@ -83,7 +84,6 @@ The repository holds:
 ## Open questions
 
 - [x] Choose the name: Food Object Model
-- [ ] Check the name for trademarks and web domains
 - [ ] Read the Data Food Consortium standard: what it models and where it stops
 - [ ] Decide how the standard covers supermarkets, given the Data Food Consortium's focus on local producers
 - [x] Choose licences for the spec and the code: Apache License 2.0 for everything
