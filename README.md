@@ -116,6 +116,7 @@ Save the file as `name-of-recipe.recipe.json`.
 - [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
 - [samples/](samples): small files that should pass or fail, with the reason for each, for testing your own app in any language.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
+- [site/](site): the website, which is built from the files above.
 - [docs/open-questions.md](docs/open-questions.md): what needs settling before version 1.0. Your views are welcome.
 
 ## Check a file
