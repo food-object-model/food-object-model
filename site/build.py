@@ -209,7 +209,9 @@ def page(name, body, sections=""):
 
 def fill(name, values):
     text = (SITE / name).read_text(encoding="utf-8")
-    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], text)
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], text)
+    # Put each page's script in the page, so that its buttons work as soon as they can be seen.
+    return re.sub(r'<script src="([\w.]+)"></script>', lambda m: f"<script>\n{{\n{(SITE / m[1]).read_text(encoding='utf-8')}}}\n</script>", text)
 
 
 def checker():
@@ -247,7 +249,7 @@ def build():
     OUT.mkdir()
     for name in PAGES:
         (OUT / name).write_text(page(name, *(rules() if name == "rules.html" else [fill(name, values)])), encoding="utf-8")
-    for name in ("check.js", "checker.js", "worker.js", "copy.js", "icon.svg"):
+    for name in ("checker.js", "worker.js", "icon.svg"):
         shutil.copy(SITE / name, OUT)
     shutil.copy(ROOT / "examples" / EXAMPLE, OUT / "example.json")
     shutil.copy(ROOT / "samples/invalid/amount-in-cups.json", OUT / "mistake.json")
