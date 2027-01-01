@@ -8,6 +8,8 @@ Any change to what a valid file can contain, or to what a field means, gets a ne
 
 **Older files:** files marked `foodfold/0.6`, `foodfold/0.5`, `food-interchange/0.4` or `food-interchange/0.3` are still valid, and the checker still checks each against the rules of its own version. To move a 0.6 file to 0.7, set `schemaVersion` to `food-object-model/0.7`.
 
+Added since, with no change to the rules: the checker warns about fields that a version does not define, and [samples/](samples) has files that should pass or fail.
+
 ## 0.6 (1 January 2027)
 
 - **Added the weight of one item or serving.** A food can say what one of it weighs in `hasMeasurement`, so that an app can turn 2 onions into grams. Each weight is for the part that is eaten, and must name its source. See [The weight of one item or serving](spec.md#the-weight-of-one-item-or-serving).

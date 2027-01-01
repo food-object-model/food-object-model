@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "Recipe",
+  "schemaVersion": "food-object-model/0.7",
+  "name": "Braised lentils",
+  "recipeYield": [
+    "2"
+  ],
+  "recipeIngredient": [
+    "200 g dried lentils",
+    "1 tbsp olive oil"
+  ],
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 200,
+        "unitCode": "GRM"
+      },
+      "item": {
+        "@type": "Product",
+        "name": "lentils, dried"
+      }
+    },
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "tbsp"
+      },
+      "item": {
+        "@type": "Product",
+        "name": "olive oil"
+      }
+    }
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Simmer the lentils in water for 25 minutes, then drain and stir in the oil."
+    }
+  ]
+}

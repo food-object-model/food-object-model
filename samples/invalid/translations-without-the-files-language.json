@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "Product",
+  "schemaVersion": "food-object-model/0.7",
+  "name": [
+    {
+      "@value": "tahin",
+      "@language": "fr"
+    },
+    {
+      "@value": "タヒニ",
+      "@language": "ja"
+    }
+  ]
+}

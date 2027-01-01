@@ -3,8 +3,9 @@
 The standard is an early draft, so the most useful contributions are problems and gaps: a recipe, food or list that it cannot describe, a rule that is unclear, or a language or country it does not suit.
 
 - **Report a problem or suggest a change** by opening an issue. Include an example of the food data you are trying to describe.
+- **Answer an open question.** [Open questions for version 1.0](docs/open-questions.md) lists the rules that are not settled yet.
 - **Open an issue before a large pull request**, so that the approach can be agreed first.
-- **Keep changes together.** A change to the format updates `spec.md`, the schema, the checker, the examples and the tests.
+- **Keep changes together.** A change to the format updates `spec.md`, the schema, the checker, the examples, the [samples](samples) and the tests.
 
 ## Who decides
 
