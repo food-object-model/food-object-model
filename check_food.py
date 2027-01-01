@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Check food, recipe and list files against draft 0.4, or 0.3 if they say so. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
+"""Check food, recipe and list files against draft 0.5, or 0.4 or 0.3 if they say so. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
 import json
 import pathlib
 import sys
 
 from jsonschema import Draft202012Validator
 
-LATEST = "food-interchange/0.4"
+LATEST = "foodfold/0.5"
 SCHEMAS = {version: json.loads((pathlib.Path(__file__).parent / "schema" / name).read_text(encoding="utf-8"))
-           for version, name in {LATEST: "food.schema.json", "food-interchange/0.3": "food-0.3.schema.json"}.items()}
+           for version, name in {
+               LATEST: "food.schema.json",
+               "food-interchange/0.4": "food-0.4.schema.json",
+               "food-interchange/0.3": "food-0.3.schema.json"}.items()}
+UNITS_NOT_ALLOWED = set(SCHEMAS[LATEST]["$defs"]["unitTextNotAllowed"]["enum"])
+UNIT_CODES = {"tsp", "tbsp", "serving"}
 GRAMS = {"GRM": 1, "KGM": 1000}
 
 
@@ -17,17 +22,34 @@ def gtin_ok(code):
     return (10 - total % 10) % 10 == int(code[13])
 
 
+def entries_of(item):
+    """The entries of an included recipe. A linked recipe is only a name and an address, so it has none to look at."""
+    return item.get("supply", []) if "recipeIngredient" in item else []
+
+
+def unit_problem(text):
+    """The rules for unitText from 0.5 on, which hold however the unit is typed."""
+    for value in text if isinstance(text, list) else [text]:
+        word = value["@value"] if isinstance(value, dict) else value
+        plain = " ".join(word.replace(".", " ").casefold().split())
+        if plain in UNITS_NOT_ALLOWED:
+            return f"the unit '{word}' must be converted, or written as tsp or tbsp"
+        if plain in UNIT_CODES and value != plain:
+            return f"the unit '{word}' must be written as plain text, exactly '{plain}'"
+    return None
+
+
 def identified(item):
     if item["@type"] == "Product":
         return bool(item.get("gtin14") or item.get("identifier"))
-    return all(identified(e["item"]) for e in item["supply"]) if "supply" in item else True
+    return all(identified(e["item"]) for e in entries_of(item))
 
 
 def drained_unknown(entry):
     drained = entry.get("requiredQuantity", {}).get("valueReference")
     if drained is not None and "value" not in drained:
         return True
-    return any(drained_unknown(e) for e in entry["item"].get("supply", []))
+    return any(drained_unknown(e) for e in entries_of(entry["item"]))
 
 
 def check(thing, where, found, version):
@@ -38,8 +60,8 @@ def check(thing, where, found, version):
             found.append(f"{where}: gtin14 has a wrong check digit")
         return
     if kind == "Recipe":
-        entries = thing.get("supply", [])
-        if len(thing.get("recipeIngredient", [])) != len(entries):
+        entries = entries_of(thing)
+        if len(thing.get("recipeIngredient", [])) != len(entries) or (thing.get("supply") and not entries):
             found.append(f"{where}: recipeIngredient and supply must have the same number of entries, in the same order")
         if "nutrition" in thing and not all(identified(e["item"]) for e in entries):
             found.append(f"{where}: nutrition is only allowed when every ingredient has a food code or barcode")
@@ -49,6 +71,8 @@ def check(thing, where, found, version):
         entries = thing["itemListElement"]
     for i, entry in enumerate(entries):
         q = entry.get("requiredQuantity", {})
+        if version == LATEST and "unitText" in q and (problem := unit_problem(q["unitText"])):
+            found.append(f"{where} entry {i + 1}: {problem}")
         drained = q.get("valueReference", {}) if has_drained_weight else {}
         total = q.get("value", q.get("minValue"))
         if "value" in drained and q.get("unitCode") in GRAMS and (
@@ -62,15 +86,15 @@ def check(thing, where, found, version):
 def check_languages(node, language, where, found):
     """Each set of translations needs one text per language, including the language in force."""
     if isinstance(node, dict):
+        # Fields the standard does not define can hold any @context, so look only for a language.
         context = node.get("@context")
-        if isinstance(context, list):
-            context = context[1]
-        if context:
-            language = context["@language"]
+        for part in context if isinstance(context, list) else [context]:
+            if isinstance(part, dict) and isinstance(part.get("@language"), str):
+                language = part["@language"]
         for key, value in node.items():
             check_languages(value, language, f"{where}.{key}", found)
     elif isinstance(node, list):
-        if node and all(isinstance(v, dict) and "@value" in v for v in node):
+        if node and all(isinstance(v, dict) and "@value" in v and isinstance(v.get("@language"), str) for v in node):
             tags = [v["@language"].lower() for v in node]
             if len(set(tags)) != len(tags):
                 found.append(f"{where}: more than one text for the same language")
