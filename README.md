@@ -27,15 +27,14 @@ The plan is a family of modules that can be adopted separately: Product, Nutriti
 
 ## How it compares
 
-Other open formats overlap with this one, and each suits different needs. This is how they stood on 1 January 2027:
+Several open formats describe food and recipes. This is what each is for and what it covered on 1 January 2027:
 
-| Format | What it does well | What is different here |
+| Format | What it is for | What it covers |
 | --- | --- | --- |
-| [schema.org Recipe](https://schema.org/Recipe) | Recipe sites already publish it, and search engines and recipe apps read it | This standard builds on it. Each ingredient line is also data: an amount, a unit and a food |
-| [FoodJSON](https://foodjson.org) (draft 0.3) | Foods, recipes and a diary of what was eaten or planned, in one file. It has detailed nutrients for every ingredient, allergens, optional ingredients and names in several languages | Files use schema.org terms throughout. There are shopping lists, tinned food has both a total and a drained weight, and recipe steps can be translated. There is no diary yet |
-| [Cooklang](https://cooklang.org) | Recipes written and read as plain text | Files are data for apps to exchange, and can identify a food by barcode or food code |
-
-If you need a food diary or detailed nutrients for each ingredient today, look at FoodJSON first. If you need recipes, meals and shopping lists that stay close to what recipe sites already publish, this standard may suit you better.
+| Food Object Model (draft 0.7) | Moving foods, recipes and lists between apps | Foods, recipes, meals and shopping lists, written in schema.org terms. Amounts as data, total and drained weights, and translated names and recipe steps |
+| [FoodJSON](https://foodjson.org) (draft 0.3) | Exchanging foods, recipes and eating events between nutrition apps and people | Foods, recipes, and a diary of what was eaten or planned, in its own terms with an export to schema.org. Nutrients for each ingredient, allergens, optional ingredients and translated names |
+| [schema.org Recipe](https://schema.org/Recipe) | Describing recipes on web pages | Ingredients as lines of text, a method, times, servings and nutrition for one serving |
+| [Cooklang](https://cooklang.org) | Writing recipes as plain text that people and software can both read | Ingredients, amounts, equipment and timers, marked within the text of the method |
 
 If something here is wrong or out of date, please open an issue.
 
