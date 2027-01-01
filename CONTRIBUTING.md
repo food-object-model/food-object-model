@@ -26,4 +26,17 @@ python3 check_food.py examples/*.json
 python3 -m unittest discover tests
 ```
 
+## Work on the website
+
+The website is built from `README.md`, `spec.md`, the examples and the checker, so most changes to those need nothing more. Its checker page runs `check_food.py` itself in the visitor's browser. If you add a rule, explain it in plain words in `site/explain.py`: a test fails if a sample has no explanation.
+
+```sh
+pip install -r site/requirements.txt
+python3 site/build.py
+node site/serve.mjs        # then open http://localhost:4173
+node site/test.mjs         # the same answers as check_food.py
+npm --prefix site ci
+node site/test-browser.mjs # accessibility, keyboard use, speed and search
+```
+
 Contributions are accepted under the [Apache License 2.0](LICENSE).
