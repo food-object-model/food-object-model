@@ -4,6 +4,8 @@
 
 The Food Object Model is a free standard for moving food data between apps, recipe creators, supermarkets and health platforms. It was called Foodfold in versions 0.5 and 0.6, and the Food Interchange Standard before that.
 
+**Website:** [foodobjectmodel.org](https://foodobjectmodel.org/)
+
 **Status: early draft (0.7).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
@@ -120,6 +122,8 @@ Save the file as `name-of-recipe.recipe.json`.
 - [docs/open-questions.md](docs/open-questions.md): what needs settling before version 1.0. Your views are welcome.
 
 ## Check a file
+
+[Check a file on the website](https://foodobjectmodel.org/check.html), where it never leaves your device, or run the checker yourself:
 
 ```sh
 pip install jsonschema
