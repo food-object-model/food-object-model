@@ -42,4 +42,4 @@ The drained weight was first added to 0.3 on 27 December 2026 without a new numb
 
 ## 0.3 (27 December 2026)
 
-- The first draft in this repository: foods, amounts, recipes, lists, languages and nutrition. Its text is the [spec.md of that date](https://github.com/food-object-model/food-object-model/blob/4bbec53/spec.md), and its schema is [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
+- The first draft in this repository: foods, amounts, recipes, lists, languages and nutrition. Its text is the [spec.md of that date](https://github.com/food-object-model/food-object-model/blob/f94dc5e/spec.md), and its schema is [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
