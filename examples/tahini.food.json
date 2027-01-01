@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Product",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": [
     { "@value": "tahini", "@language": "en-GB" },
     { "@value": "tahin", "@language": "fr" },
@@ -15,6 +15,36 @@
     "@type": "Brand",
     "name": "Example Foods"
   },
+  "hasMeasurement": [
+    {
+      "@type": "QuantitativeValue",
+      "value": 30,
+      "unitCode": "GRM",
+      "valueReference": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "serving"
+      },
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "name": "Example label, invented figures"
+      }
+    },
+    {
+      "@type": "QuantitativeValue",
+      "value": 15,
+      "unitCode": "GRM",
+      "valueReference": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "tbsp"
+      },
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "name": "Example label, invented figures"
+      }
+    }
+  ],
   "additionalProperty": [
     {
       "@type": "PropertyValue",

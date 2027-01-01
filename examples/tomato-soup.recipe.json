@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",
@@ -27,7 +27,7 @@
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 2}, "description": "finely chopped", "item": {"@type": "Product", "name": "onion"}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 800, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "chopped tomatoes, tinned"}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 500, "unitCode": "MLT"}, "item": {"@type": "Product", "name": "vegetable stock"}},
-    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "salt"}}
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "unitText": "to taste"}, "item": {"@type": "Product", "name": "salt"}}
   ],
   "recipeInstructions": [
     {

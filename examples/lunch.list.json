@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "ItemList",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": "Lunch",
   "itemListElement": [
     {
@@ -28,7 +28,26 @@
       },
       "item": {
         "@type": "Product",
-        "name": "wholemeal pitta bread"
+        "name": "wholemeal pitta bread",
+        "brand": {
+          "@type": "Brand",
+          "name": "Example Foods"
+        },
+        "hasMeasurement": [
+          {
+            "@type": "QuantitativeValue",
+            "value": 60,
+            "unitCode": "GRM",
+            "valueReference": {
+              "@type": "QuantitativeValue",
+              "value": 1
+            },
+            "subjectOf": {
+              "@type": "CreativeWork",
+              "name": "Example label, invented figures"
+            }
+          }
+        ]
       }
     },
     {

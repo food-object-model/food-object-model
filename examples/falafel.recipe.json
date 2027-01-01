@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": "Falafel with tahini sauce",
   "description": "Crisp chickpea falafel with a lemony tahini sauce. Soak the chickpeas the night before.",
   "author": {
@@ -44,7 +44,7 @@
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 100, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "tahini", "brand": {"@type": "Brand", "name": "Example Foods"}}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 3, "unitText": "tbsp"}, "item": {"@type": "Product", "name": "lemon juice"}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 75, "unitCode": "MLT"}, "item": {"@type": "Product", "name": "water"}},
-    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "pickled chillies"}}
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "unitText": "to taste"}, "item": {"@type": "Product", "name": "pickled chillies"}}
   ],
   "tool": [
     "Food processor",
