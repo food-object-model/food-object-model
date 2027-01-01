@@ -1,4 +1,4 @@
-# Foodfold: decisions to date
+# Food Object Model: decisions to date
 
 As of 1 January 2027
 
@@ -28,10 +28,11 @@ Product data supplied by the manufacturer takes priority, with generic core food
 
 ## Naming
 
-The name is **Foodfold**, with a plain line beside it: "an open format for sharing foods, recipes and lists between apps". It was chosen on 1 January 2027 and first used in version 0.5. "Food Interchange Standard" was the working name until then.
+The name is **Food Object Model**, with a plain line beside it: "an open format for sharing foods, recipes and lists between apps". It was chosen on 1 January 2027 and first used in version 0.7. Versions 0.5 and 0.6 used the name Foodfold, and "Food Interchange Standard" was the working name before that.
 
-A short, distinctive word was chosen over a descriptive name, because descriptive names were too close to existing ones. The name follows these rules:
+A plain, technical name was chosen over an invented word, so that the name itself says what the standard is: a model for describing food. The name follows these rules:
 
+- Write the name **in full**. The abbreviation FOM has other meanings.
 - The umbrella name centres on **food**, not nutrition. Nutrition becomes one module within it.
 - The standard gets its own name, separate from the app, so adopters don't see it as one vendor's format.
 - In descriptions, prefer **"interchange"** over "exchange". "Food exchange" already means the exchange lists dietitians use for diabetes meal planning.
@@ -81,7 +82,7 @@ The repository holds:
 
 ## Open questions
 
-- [x] Choose the name: Foodfold
+- [x] Choose the name: Food Object Model
 - [ ] Check the name for trademarks and web domains
 - [ ] Read the Data Food Consortium standard: what it models and where it stops
 - [ ] Decide how the standard covers supermarkets, given the Data Food Consortium's focus on local producers

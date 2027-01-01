@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Check food, recipe and list files against draft 0.6, or an earlier version from 0.3 on if they say so. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
+"""Check food, recipe and list files against draft 0.7, or an earlier version from 0.3 on if they say so. Usage: check_food.py FILE... (needs: pip install jsonschema)"""
 import json
 import pathlib
 import sys
 
 from jsonschema import Draft202012Validator
 
-LATEST = "foodfold/0.6"
+LATEST = "food-object-model/0.7"
 SCHEMAS = {version: json.loads((pathlib.Path(__file__).parent / "schema" / name).read_text(encoding="utf-8"))
            for version, name in {
                LATEST: "food.schema.json",
+               "foodfold/0.6": "food-0.6.schema.json",
                "foodfold/0.5": "food-0.5.schema.json",
                "food-interchange/0.4": "food-0.4.schema.json",
                "food-interchange/0.3": "food-0.3.schema.json"}.items()}
+FROM_0_6 = {LATEST, "foodfold/0.6"}
+FROM_0_5 = FROM_0_6 | {"foodfold/0.5"}
 UNIT_CODES = {"tsp", "tbsp", "serving", "to taste"}
 GRAMS = {"GRM": 1, "KGM": 1000}
 
@@ -82,7 +85,7 @@ def check(thing, where, found, version):
     if kind == "Product":
         if "gtin14" in thing and not gtin_ok(thing["gtin14"]):
             found.append(f"{where}: gtin14 has a wrong check digit")
-        if version == LATEST:
+        if version in FROM_0_6:
             check_unit_weights(thing, where, found, version)
         return
     if kind == "Recipe":
@@ -93,13 +96,13 @@ def check(thing, where, found, version):
             found.append(f"{where}: nutrition is only allowed when every ingredient has a food code or barcode")
         if has_drained_weight and "nutrition" in thing and any(drained_unknown(e) for e in entries):
             found.append(f"{where}: nutrition is not allowed while a drained weight is unknown")
-        if version == LATEST and "nutrition" in thing and any(amount_unknown(e) for e in entries):
+        if version in FROM_0_6 and "nutrition" in thing and any(amount_unknown(e) for e in entries):
             found.append(f"{where}: nutrition is not allowed while an amount is unknown")
     else:
         entries = thing["itemListElement"]
     for i, entry in enumerate(entries):
         q = entry.get("requiredQuantity", {})
-        if version in (LATEST, "foodfold/0.5") and "unitText" in q and (problem := unit_problem(q["unitText"], version)):
+        if version in FROM_0_5 and "unitText" in q and (problem := unit_problem(q["unitText"], version)):
             found.append(f"{where} entry {i + 1}: {problem}")
         drained = q.get("valueReference", {}) if has_drained_weight else {}
         total = q.get("value", q.get("minValue"))
