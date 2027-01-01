@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.6",
+  "schemaVersion": "food-object-model/0.7",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",

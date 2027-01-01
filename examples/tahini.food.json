@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Product",
-  "schemaVersion": "foodfold/0.6",
+  "schemaVersion": "food-object-model/0.7",
   "name": [
     { "@value": "tahini", "@language": "en-GB" },
     { "@value": "tahin", "@language": "fr" },

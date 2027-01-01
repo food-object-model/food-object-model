@@ -1,10 +1,10 @@
-# Foodfold
+# Food Object Model
 
 **An open format for sharing foods, recipes and lists between apps.**
 
-Foodfold is a free standard for moving food data between apps, recipe creators, supermarkets and health platforms. Before version 0.5 it was called the Food Interchange Standard.
+The Food Object Model is a free standard for moving food data between apps, recipe creators, supermarkets and health platforms. It was called Foodfold in versions 0.5 and 0.6, and the Food Interchange Standard before that.
 
-**Status: early draft (0.6).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Status: early draft (0.7).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
@@ -27,7 +27,11 @@ The plan is a family of modules that can be adopted separately: Product, Nutriti
 
 ## Write a recipe file
 
-This section is enough for a person, an app or an AI assistant to write a valid recipe. [spec.md](spec.md) has the full rules, including foods, meals, shopping lists and translations. A complete recipe looks like this:
+This section is enough for a person, an app or an AI assistant to write a valid recipe. [spec.md](spec.md) has the full rules, including foods, meals, shopping lists and translations.
+
+Every new file says `"schemaVersion": "food-object-model/0.7"`. Older files say `foodfold/` or `food-interchange/` instead. They are still valid, but do not use those names in a new file.
+
+A complete recipe looks like this:
 
 ```json
 {
@@ -36,7 +40,7 @@ This section is enough for a person, an app or an AI assistant to write a valid 
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.6",
+  "schemaVersion": "food-object-model/0.7",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",
@@ -95,7 +99,7 @@ Save the file as `name-of-recipe.recipe.json`.
 
 - [spec.md](spec.md): the draft specification.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version, and whether older files are still valid.
-- [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.6. Earlier versions are in [schema/food-0.5.schema.json](schema/food-0.5.schema.json), [schema/food-0.4.schema.json](schema/food-0.4.schema.json) and [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
+- [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.7. Earlier versions are in [schema/food-0.6.schema.json](schema/food-0.6.schema.json), [schema/food-0.5.schema.json](schema/food-0.5.schema.json), [schema/food-0.4.schema.json](schema/food-0.4.schema.json) and [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
 - [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
 
@@ -106,7 +110,7 @@ pip install jsonschema
 python3 check_food.py examples/*.json
 ```
 
-Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3, 0.4, 0.5 or 0.6.
+Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3, 0.4, 0.5, 0.6 or 0.7.
 
 [spec.md](spec.md) defines the standard. If the checker disagrees with it, the spec is right.
 

@@ -1,0 +1,1022 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Foodfold, draft 0.6",
+  "description": "Foods, amounts of foods, recipes and food lists, using only schema.org terms. Readers must ignore unknown properties.",
+  "type": "object",
+  "required": [
+    "@context",
+    "schemaVersion",
+    "@type"
+  ],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "const": "https://schema.org"
+        },
+        {
+          "$ref": "#/$defs/languageScope"
+        }
+      ]
+    },
+    "schemaVersion": {
+      "const": "foodfold/0.6"
+    },
+    "@type": {
+      "enum": [
+        "Product",
+        "Recipe",
+        "ItemList"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "@type": {
+            "const": "Product"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/food"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "@type": {
+            "const": "Recipe"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/recipe"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "@type": {
+            "const": "ItemList"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/list"
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^P(?=.)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?)?$"
+    },
+    "quantity": {
+      "type": "object",
+      "required": [
+        "@type"
+      ],
+      "properties": {
+        "@type": {
+          "const": "QuantitativeValue"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minValue": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxValue": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "GRM",
+            "KGM",
+            "MLT",
+            "LTR"
+          ]
+        },
+        "unitText": {
+          "$ref": "#/$defs/unitText"
+        },
+        "valueReference": {
+          "$ref": "#/$defs/drainedWeight"
+        }
+      },
+      "not": {
+        "required": [
+          "unitCode",
+          "unitText"
+        ]
+      },
+      "oneOf": [
+        {
+          "required": [
+            "value"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "minValue"
+                ]
+              },
+              {
+                "required": [
+                  "maxValue"
+                ]
+              },
+              {
+                "properties": {
+                  "unitText": {
+                    "const": "to taste"
+                  }
+                },
+                "required": [
+                  "unitText"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "minValue",
+            "maxValue"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "unitText": {
+                    "const": "to taste"
+                  }
+                },
+                "required": [
+                  "unitText"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "unitText": {
+              "const": "to taste"
+            }
+          },
+          "required": [
+            "unitText"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "minValue"
+                ]
+              },
+              {
+                "required": [
+                  "maxValue"
+                ]
+              },
+              {
+                "required": [
+                  "valueReference"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "@type",
+        "text"
+      ],
+      "properties": {
+        "@type": {
+          "const": "HowToStep"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "text": {
+          "$ref": "#/$defs/translatable"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name",
+        "itemListElement"
+      ],
+      "properties": {
+        "@type": {
+          "const": "HowToSection"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "itemListElement": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "recipe": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name",
+        "recipeYield",
+        "recipeIngredient",
+        "supply",
+        "recipeInstructions"
+      ],
+      "properties": {
+        "@type": {
+          "const": "Recipe"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "description": {
+          "$ref": "#/$defs/translatable"
+        },
+        "author": {
+          "type": "object",
+          "required": [
+            "@type",
+            "name"
+          ],
+          "properties": {
+            "@type": {
+              "enum": [
+                "Person",
+                "Organization"
+              ]
+            },
+            "name": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "dateCreated": {
+          "$ref": "#/$defs/date"
+        },
+        "dateModified": {
+          "$ref": "#/$defs/date"
+        },
+        "isBasedOn": {
+          "$ref": "#/$defs/url"
+        },
+        "image": {
+          "$ref": "#/$defs/url"
+        },
+        "prepTime": {
+          "$ref": "#/$defs/duration"
+        },
+        "cookTime": {
+          "$ref": "#/$defs/duration"
+        },
+        "totalTime": {
+          "$ref": "#/$defs/duration"
+        },
+        "recipeCategory": {
+          "$ref": "#/$defs/translatable"
+        },
+        "recipeCuisine": {
+          "$ref": "#/$defs/translatable"
+        },
+        "recipeYield": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            {
+              "$ref": "#/$defs/text"
+            }
+          ]
+        },
+        "recipeIngredient": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "supply": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "tool": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "@type",
+                  "name"
+                ],
+                "properties": {
+                  "@type": {
+                    "const": "HowToTool"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/translatable"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "recipeInstructions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/step"
+              },
+              {
+                "$ref": "#/$defs/section"
+              }
+            ]
+          }
+        },
+        "nutrition": {
+          "$ref": "#/$defs/recipeNutrition"
+        },
+        "@id": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "recipeLink": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name",
+        "@id"
+      ],
+      "properties": {
+        "@type": {
+          "const": "Recipe"
+        },
+        "@id": {
+          "$ref": "#/$defs/url"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        }
+      }
+    },
+    "food": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name"
+      ],
+      "properties": {
+        "@type": {
+          "const": "Product"
+        },
+        "@id": {
+          "$ref": "#/$defs/url"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "brand": {
+          "type": "object",
+          "required": [
+            "@type",
+            "name"
+          ],
+          "properties": {
+            "@type": {
+              "const": "Brand"
+            },
+            "name": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "gtin14": {
+          "type": "string",
+          "pattern": "^\\d{14}$"
+        },
+        "identifier": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "@type",
+              "propertyID",
+              "value"
+            ],
+            "properties": {
+              "@type": {
+                "const": "PropertyValue"
+              },
+              "propertyID": {
+                "enum": [
+                  "cofid",
+                  "fdc",
+                  "foodon"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "additionalProperty": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nutrient"
+          }
+        },
+        "hasMeasurement": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/unitWeight"
+          }
+        }
+      }
+    },
+    "nutrient": {
+      "type": "object",
+      "required": [
+        "@type",
+        "propertyID",
+        "value",
+        "unitCode",
+        "valueReference",
+        "subjectOf"
+      ],
+      "properties": {
+        "@type": {
+          "const": "PropertyValue"
+        },
+        "propertyID": {
+          "type": "string",
+          "pattern": "^infoods:[A-Z0-9_-]+$"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "KJO",
+            "E14",
+            "GRM",
+            "MGM",
+            "MC"
+          ]
+        },
+        "valueReference": {
+          "type": "object",
+          "required": [
+            "@type",
+            "value",
+            "unitCode"
+          ],
+          "properties": {
+            "@type": {
+              "const": "QuantitativeValue"
+            },
+            "value": {
+              "const": 100
+            },
+            "unitCode": {
+              "enum": [
+                "GRM",
+                "MLT"
+              ]
+            }
+          }
+        },
+        "subjectOf": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "@type",
+        "item"
+      ],
+      "properties": {
+        "@type": {
+          "const": "HowToSupply"
+        },
+        "description": {
+          "$ref": "#/$defs/translatable"
+        },
+        "requiredQuantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "item": {
+          "type": "object",
+          "required": [
+            "@type"
+          ],
+          "properties": {
+            "@type": {
+              "enum": [
+                "Product",
+                "Recipe"
+              ]
+            },
+            "@context": {
+              "$ref": "#/$defs/languageScope"
+            }
+          },
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "Product"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/food"
+          },
+          "else": {
+            "if": {
+              "required": [
+                "recipeIngredient"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/recipe"
+            },
+            "else": {
+              "$ref": "#/$defs/recipeLink"
+            }
+          }
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name",
+        "itemListElement"
+      ],
+      "properties": {
+        "@type": {
+          "const": "ItemList"
+        },
+        "name": {
+          "$ref": "#/$defs/translatable"
+        },
+        "description": {
+          "$ref": "#/$defs/translatable"
+        },
+        "itemListElement": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "language": {
+      "description": "A BCP 47 language tag",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "languageScope": {
+      "type": "object",
+      "required": [
+        "@language"
+      ],
+      "properties": {
+        "@language": {
+          "$ref": "#/$defs/language"
+        }
+      },
+      "additionalProperties": false
+    },
+    "taggedText": {
+      "type": "object",
+      "required": [
+        "@value",
+        "@language"
+      ],
+      "properties": {
+        "@value": {
+          "$ref": "#/$defs/text"
+        },
+        "@language": {
+          "$ref": "#/$defs/language"
+        }
+      },
+      "additionalProperties": false
+    },
+    "translatable": {
+      "description": "Plain text in the file's language, or text tagged with a language, or one text per language",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/taggedText"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/taggedText"
+          }
+        }
+      ]
+    },
+    "drainedWeight": {
+      "description": "Says that the amount includes liquid that is drained off. The value is the weight left after draining, and is left out when it is not known.",
+      "type": "object",
+      "required": [
+        "@type",
+        "propertyID"
+      ],
+      "properties": {
+        "@type": {
+          "const": "PropertyValue"
+        },
+        "propertyID": {
+          "const": "drainedWeight"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "GRM",
+            "KGM"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "value": [
+          "unitCode"
+        ],
+        "unitCode": [
+          "value"
+        ]
+      }
+    },
+    "unitTextNotAllowed": {
+      "description": "Units that are converted or written another way. The checker also finds them in capitals, with full stops and in tagged text.",
+      "enum": [
+        "mg",
+        "milligram",
+        "milligrams",
+        "g",
+        "gram",
+        "grams",
+        "gramme",
+        "grammes",
+        "kg",
+        "kgs",
+        "kilo",
+        "kilos",
+        "kilogram",
+        "kilograms",
+        "kilogramme",
+        "kilogrammes",
+        "ml",
+        "millilitre",
+        "millilitres",
+        "milliliter",
+        "milliliters",
+        "cl",
+        "centilitre",
+        "centilitres",
+        "centiliter",
+        "centiliters",
+        "dl",
+        "decilitre",
+        "decilitres",
+        "deciliter",
+        "deciliters",
+        "l",
+        "litre",
+        "litres",
+        "liter",
+        "liters",
+        "cup",
+        "cups",
+        "oz",
+        "ounce",
+        "ounces",
+        "lb",
+        "lbs",
+        "pound",
+        "pounds",
+        "pt",
+        "pint",
+        "pints",
+        "qt",
+        "quart",
+        "quarts",
+        "gal",
+        "gallon",
+        "gallons",
+        "teaspoon",
+        "teaspoons",
+        "tsps",
+        "tablespoon",
+        "tablespoons",
+        "tbsps",
+        "fl oz",
+        "fluid ounce",
+        "fluid ounces"
+      ]
+    },
+    "recipeNutrition": {
+      "description": "Figures for one serving, calculated from the ingredients. A figure that is not known is left out.",
+      "type": "object",
+      "required": [
+        "@type"
+      ],
+      "properties": {
+        "@type": {
+          "const": "NutritionInformation"
+        },
+        "servingSize": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? (g|ml)$"
+        },
+        "calories": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? kcal$"
+        },
+        "fatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "saturatedFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "unsaturatedFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "transFatContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "carbohydrateContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "sugarContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "fiberContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "proteinContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? g$"
+        },
+        "sodiumContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? mg$"
+        },
+        "cholesterolContent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)? mg$"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "calories"
+          ]
+        },
+        {
+          "required": [
+            "fatContent"
+          ]
+        },
+        {
+          "required": [
+            "saturatedFatContent"
+          ]
+        },
+        {
+          "required": [
+            "unsaturatedFatContent"
+          ]
+        },
+        {
+          "required": [
+            "transFatContent"
+          ]
+        },
+        {
+          "required": [
+            "carbohydrateContent"
+          ]
+        },
+        {
+          "required": [
+            "sugarContent"
+          ]
+        },
+        {
+          "required": [
+            "fiberContent"
+          ]
+        },
+        {
+          "required": [
+            "proteinContent"
+          ]
+        },
+        {
+          "required": [
+            "sodiumContent"
+          ]
+        },
+        {
+          "required": [
+            "cholesterolContent"
+          ]
+        }
+      ]
+    },
+    "unitText": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text",
+          "not": {
+            "$ref": "#/$defs/unitTextNotAllowed"
+          }
+        },
+        {
+          "$ref": "#/$defs/taggedText"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/taggedText"
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name"
+      ],
+      "properties": {
+        "@type": {
+          "const": "CreativeWork"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "datePublished": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "unitWeight": {
+      "description": "How much one of something weighs, or measures if it is a liquid: a whole item, or one of the unit in valueReference.",
+      "type": "object",
+      "required": [
+        "@type",
+        "value",
+        "unitCode",
+        "valueReference",
+        "subjectOf"
+      ],
+      "properties": {
+        "@type": {
+          "const": "QuantitativeValue"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "GRM",
+            "MLT"
+          ]
+        },
+        "valueReference": {
+          "type": "object",
+          "required": [
+            "@type",
+            "value"
+          ],
+          "properties": {
+            "@type": {
+              "const": "QuantitativeValue"
+            },
+            "value": {
+              "const": 1
+            },
+            "unitText": {
+              "$ref": "#/$defs/unitText",
+              "not": {
+                "const": "to taste"
+              }
+            },
+            "unitCode": false
+          }
+        },
+        "subjectOf": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    }
+  }
+}
