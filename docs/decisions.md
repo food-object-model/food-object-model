@@ -1,6 +1,6 @@
-# Food Data Interchange Format: decisions to date
+# Foodfold: decisions to date
 
-As of 31 December 2026
+As of 1 January 2027
 
 ## Purpose and principles
 
@@ -28,18 +28,19 @@ Product data supplied by the manufacturer takes priority, with generic core food
 
 ## Naming
 
-The name is **Food Data Interchange Format**, or **FDIF**. It was chosen on 31 December 2026 and first used in version 0.5. "Food Interchange Standard" was the working name until then. The name follows these rules:
+The name is **Foodfold**, with a plain line beside it: "an open format for sharing foods, recipes and lists between apps". It was chosen on 1 January 2027 and first used in version 0.5. "Food Interchange Standard" was the working name until then.
+
+A short, distinctive word was chosen over a descriptive name, because descriptive names were too close to existing ones. The name follows these rules:
 
 - The umbrella name centres on **food**, not nutrition. Nutrition becomes one module within it.
 - The standard gets its own name, separate from the app, so adopters don't see it as one vendor's format.
-- An **English descriptive name with a short initialism** is acceptable. The initialism becomes the everyday name and reads the same in every language.
-- Prefer **"interchange"** over "exchange". "Food exchange" already means the exchange lists dietitians use for diabetes meal planning.
+- In descriptions, prefer **"interchange"** over "exchange". "Food exchange" already means the exchange lists dietitians use for diabetes meal planning.
 - Avoid the **"Open Food"** prefix, which Open Food Facts and the Open Food Network already use.
 - Collisions only matter **within food, health or retail**, and as file extensions. Clashes in unrelated fields are acceptable.
 
 Ruled out: FDX (Financial Data Exchange), OFX (Open Financial Exchange), PFF (Outlook's Personal Folder File), GFI (Good Food Institute, same domain).
 
-Also considered: **Universal Food Interchange (UFI)**, which clashes with the [unique formula identifier](https://en.wikipedia.org/wiki/Unique_formula_identifier) printed on hazardous products in Europe, and **Common Food Interchange (CFI)**.
+Also considered: **Universal Food Interchange (UFI)**, which clashes with the [unique formula identifier](https://en.wikipedia.org/wiki/Unique_formula_identifier) printed on hazardous products in Europe, **Common Food Interchange (CFI)**, and **Food Data Interchange Format (FDIF)**, which is too close to the title of EN 16104, "Food data - Structure and interchange format".
 
 ## Format and technical approach
 
@@ -80,7 +81,7 @@ The repository holds:
 
 ## Open questions
 
-- [x] Choose the name and initialism: Food Data Interchange Format (FDIF)
+- [x] Choose the name: Foodfold
 - [ ] Check the name for trademarks and web domains
 - [ ] Read the Data Food Consortium standard: what it models and where it stops
 - [ ] Decide how the standard covers supermarkets, given the Data Food Consortium's focus on local producers

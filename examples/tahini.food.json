@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Product",
-  "schemaVersion": "fdif/0.5",
+  "schemaVersion": "foodfold/0.5",
   "name": [
     { "@value": "tahini", "@language": "en-GB" },
     { "@value": "tahin", "@language": "fr" },

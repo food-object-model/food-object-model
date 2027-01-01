@@ -1,6 +1,8 @@
-# Food Data Interchange Format (FDIF)
+# Foodfold
 
-A free, open standard for moving food data between apps, recipe creators, supermarkets and health platforms. Before version 0.5 it was called the Food Interchange Standard.
+**An open format for sharing foods, recipes and lists between apps.**
+
+Foodfold is a free standard for moving food data between apps, recipe creators, supermarkets and health platforms. Before version 0.5 it was called the Food Interchange Standard.
 
 **Status: early draft (0.5).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -34,7 +36,7 @@ This section is enough for a person, an app or an AI assistant to write a valid 
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "fdif/0.5",
+  "schemaVersion": "foodfold/0.5",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",

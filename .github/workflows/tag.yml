@@ -26,7 +26,7 @@ jobs:
           version_at() {
             local spec checker changelog
             spec=$(git show "$1:spec.md" 2>/dev/null | sed -nE '1s/^# .*: draft ([0-9]+(\.[0-9]+)+)$/\1/p') || true
-            checker=$(git show "$1:check_food.py" 2>/dev/null | sed -nE 's/^LATEST = "(food-interchange|fdif)\/(.+)"$/\2/p') || true
+            checker=$(git show "$1:check_food.py" 2>/dev/null | sed -nE 's/^LATEST = "(food-interchange|foodfold)\/(.+)"$/\2/p') || true
             changelog=$(git show "$1:CHANGELOG.md" 2>/dev/null | sed -nE 's/^## ([0-9.]+) .*/\1/p' | sed -n 1p) || true
             if [[ "$spec" == "$checker" && "$spec" == "$changelog" ]]; then echo "$spec"; fi
           }

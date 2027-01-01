@@ -6,7 +6,7 @@ import sys
 
 from jsonschema import Draft202012Validator
 
-LATEST = "fdif/0.5"
+LATEST = "foodfold/0.5"
 SCHEMAS = {version: json.loads((pathlib.Path(__file__).parent / "schema" / name).read_text(encoding="utf-8"))
            for version, name in {
                LATEST: "food.schema.json",

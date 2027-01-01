@@ -1,6 +1,8 @@
-# Food Data Interchange Format (FDIF): draft 0.5
+# Foodfold: draft 0.5
 
-31 December 2026
+An open format for sharing foods, recipes and lists between apps.
+
+1 January 2027
 
 The standard describes any food, and wraps it in an entry that says how much of it. Recipes, meals and shopping lists are all collections of those entries, and a recipe is itself a food, so it can sit inside another entry.
 
@@ -29,7 +31,7 @@ An entry has the same shape wherever it appears. This one is a serving of soup, 
 
 All of these are [existing schema.org terms](https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/schema.ttl). `HowToSupply` is an awkward name for something on a shopping list, but it is the schema.org list entry that carries a quantity, and using it avoids inventing a vocabulary.
 
-A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `fdif/0.5`.
+A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `foodfold/0.5`.
 
 ## Languages
 

@@ -116,7 +116,7 @@ class CheckFood(unittest.TestCase):
             "nutrient per serving": (TAHINI, lambda d: d["additionalProperty"][0]["valueReference"].update(value=30)),
             "wrong barcode check digit": (TAHINI, lambda d: d.update(gtin14="05000000000001")),
             "version before 0.3": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.2")),
-            "version not released": (SOUP, lambda d: d.update(schemaVersion="fdif/0.6")),
+            "version not released": (SOUP, lambda d: d.update(schemaVersion="foodfold/0.6")),
             "0.3 file with a backwards range": (SOUP, lambda d: (
                 as_0_3(d), amount(d).pop("value"), amount(d).update(minValue=3, maxValue=2))),
             "0.3 file with cups": (SOUP, lambda d: (as_0_3(d), amount(d).update(unitText="cup"))),
