@@ -30,12 +30,36 @@ def drained(recipe):
     return amount(recipe)["valueReference"]
 
 
+def without_to_taste(data):
+    """Write "to taste" as versions before 0.6 did, with no amount."""
+    for entry in data.get("supply", []):
+        if entry.get("requiredQuantity", {}).get("unitText") == "to taste":
+            del entry["requiredQuantity"]
+
+
 def as_0_3(data):
+    without_to_taste(data)
     data["schemaVersion"] = "food-interchange/0.3"
 
 
 def as_0_4(data):
+    without_to_taste(data)
     data["schemaVersion"] = "food-interchange/0.4"
+
+
+def as_0_5(data):
+    without_to_taste(data)
+    data["schemaVersion"] = "foodfold/0.5"
+
+
+def to_taste(**extra):
+    """Make the soup's oil "to taste", plus anything extra in the amount."""
+    return lambda d: d["supply"][0].update(
+        requiredQuantity={"@type": "QuantitativeValue", "unitText": "to taste", **extra})
+
+
+def unit_weight(data, i=0):
+    return data["hasMeasurement"][i]
 
 
 def nutrition(**figures):
@@ -90,6 +114,19 @@ class CheckFood(unittest.TestCase):
                 video={"@context": "https://schema.org", "@type": "VideoObject"},
                 audio={"@context": ["https://schema.org"], "@type": "AudioObject"},
                 keywords=[{"@value": "soup"}])),
+            "0.5 file with an unknown amount and nutrition": (SOUP, lambda d: (
+                as_0_5(d), identify_all(d), d["supply"][0].pop("requiredQuantity"))),
+            "0.5 file, where to taste is an ordinary unit word": (SOUP, lambda d: (
+                as_0_5(d), amount(d).update(unitText="To taste"))),
+            "0.5 file, where a unit weight has no meaning": (TAHINI, lambda d: (
+                as_0_5(d), d.update(hasMeasurement="heavy"))),
+            "to taste": (SOUP, to_taste()),
+            "amount not known": (SOUP, lambda d: d["supply"][0].pop("requiredQuantity")),
+            "nutrition with an ingredient to taste": (SOUP, lambda d: (to_taste()(d), identify_all(d))),
+            "weight of a whole item": (TAHINI, lambda d: unit_weight(d)["valueReference"].pop("unitText")),
+            "volume of a serving": (TAHINI, lambda d: unit_weight(d).update(unitCode="MLT")),
+            "weight of a translated unit": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(
+                unitText=[{"@value": "jar", "@language": "en-GB"}, {"@value": "pot", "@language": "fr"}])),
             "unknown property": (TAHINI, lambda d: d.update(color="white")),
         }
         for name, (base, change) in cases.items():
@@ -116,7 +153,7 @@ class CheckFood(unittest.TestCase):
             "nutrient per serving": (TAHINI, lambda d: d["additionalProperty"][0]["valueReference"].update(value=30)),
             "wrong barcode check digit": (TAHINI, lambda d: d.update(gtin14="05000000000001")),
             "version before 0.3": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.2")),
-            "version not released": (SOUP, lambda d: d.update(schemaVersion="foodfold/0.6")),
+            "version not released": (SOUP, lambda d: d.update(schemaVersion="foodfold/0.7")),
             "0.3 file with a backwards range": (SOUP, lambda d: (
                 as_0_3(d), amount(d).pop("value"), amount(d).update(minValue=3, maxValue=2))),
             "0.3 file with cups": (SOUP, lambda d: (as_0_3(d), amount(d).update(unitText="cup"))),
@@ -148,6 +185,33 @@ class CheckFood(unittest.TestCase):
             "tsp in capitals": (SOUP, lambda d: amount(d).update(unitText="Tsp")),
             "tsp tagged with a language": (SOUP, lambda d: amount(d).update(unitText={"@value": "tsp", "@language": "en-GB"})),
             "linked recipe with a damaged supply": (LUNCH, lambda d: d["itemListElement"][0]["item"].update(supply=["2 onions"])),
+            "0.5 file with quarts": (SOUP, lambda d: (as_0_5(d), amount(d).update(unitText="quart"))),
+            "0.5 file with an amount but no number": (SOUP, lambda d: (as_0_5(d), to_taste()(d))),
+            "to taste with a number": (SOUP, to_taste(value=1)),
+            "to taste with a range": (SOUP, to_taste(minValue=1, maxValue=2)),
+            "to taste with a drained weight": (SOUP, to_taste(
+                valueReference={"@type": "PropertyValue", "propertyID": "drainedWeight"})),
+            "to taste in capitals": (SOUP, to_taste(unitText="To taste")),
+            "to taste in capitals with a number": (SOUP, to_taste(unitText="To taste", value=1)),
+            "to taste tagged with a language": (SOUP, to_taste(unitText={"@value": "to taste", "@language": "en-GB"})),
+            "another unit with no number": (SOUP, to_taste(unitText="pinch")),
+            "amount with nothing in it": (SOUP, lambda d: amount(d).clear()),
+            "nutrition with an unknown amount": (SOUP, lambda d: (
+                identify_all(d), d["supply"][0].pop("requiredQuantity"))),
+            "unit weight without a source": (TAHINI, lambda d: unit_weight(d).pop("subjectOf")),
+            "unit weight that does not say what it is for": (TAHINI, lambda d: unit_weight(d).pop("valueReference")),
+            "weight of two servings": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(value=2)),
+            "unit weight of zero": (TAHINI, lambda d: unit_weight(d).update(value=0)),
+            "unit weight in ounces": (TAHINI, lambda d: unit_weight(d).update(unitCode="ONZ")),
+            "weight of a cup": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(unitText="Cup")),
+            "weight of to taste": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(unitText="to taste")),
+            "weight of 1 gram": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(unitCode="GRM")),
+            "two weights for one unit": (TAHINI, lambda d: unit_weight(d)["valueReference"].update(unitText="tbsp")),
+            "two weights for a whole item": (TAHINI, lambda d: [
+                unit_weight(d, i)["valueReference"].pop("unitText") for i in (0, 1)]),
+            "unit weight without a source inside a recipe": (SOUP, lambda d: d["supply"][1]["item"].update(
+                hasMeasurement=[{"@type": "QuantitativeValue", "value": 150, "unitCode": "GRM",
+                                 "valueReference": {"@type": "QuantitativeValue", "value": 1}}])),
             "unknown type": (SOUP, lambda d: d.update({"@type": "Food"})),
         }
         for name, (base, change) in cases.items():

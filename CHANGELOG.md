@@ -2,6 +2,14 @@
 
 Any change to what a valid file can contain, or to what a field means, gets a new version number.
 
+## 0.6 (1 January 2027)
+
+- **Added the weight of one item or serving.** A food can say what one of it weighs in `hasMeasurement`, so that an app can turn 2 onions into grams. Each weight is for the part that is eaten, and must name its source. See [The weight of one item or serving](spec.md#the-weight-of-one-item-or-serving).
+- **Separated "to taste" from "amount not known".** "To taste" is now an amount with the `unitText` `to taste` and no number. An entry with no `requiredQuantity` now means only that the amount is not known. See [To taste, and not known](spec.md#to-taste-and-not-known).
+- A recipe cannot include nutrition while the amount of any ingredient is not known.
+
+**Older files:** files marked `foodfold/0.5`, `food-interchange/0.4` or `food-interchange/0.3` are still valid, and the checker still checks each against the rules of its own version. In those versions an entry with no `requiredQuantity` can mean either "to taste" or "not known". To move a 0.5 file to 0.6, set `schemaVersion` to `foodfold/0.6`, and mark an entry `to taste` if its ingredient line says so. If any amount is still not known, remove the recipe's `nutrition`.
+
 ## 0.5 (1 January 2027)
 
 - **New name: Foodfold.** It replaces the working name, Food Interchange Standard. `schemaVersion` is now `foodfold/0.5`, where earlier versions began with `food-interchange/`.
