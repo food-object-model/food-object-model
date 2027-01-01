@@ -6,7 +6,7 @@
     }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": [
     { "@value": "Ratatouille simple", "@language": "fr" },
     { "@value": "Simple ratatouille", "@language": "en-GB" }
@@ -27,7 +27,7 @@
     "500 g de tomates, concassées",
     "2 gousses d'ail, hachées",
     "3 c. à soupe d'huile d'olive",
-    "Sel"
+    "Sel, selon le goût"
   ],
   "supply": [
     {
@@ -167,9 +167,13 @@
     {
       "@type": "HowToSupply",
       "name": [
-        { "@value": "Sel", "@language": "fr" },
-        { "@value": "Salt", "@language": "en-GB" }
+        { "@value": "Sel, selon le goût", "@language": "fr" },
+        { "@value": "Salt, to taste", "@language": "en-GB" }
       ],
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "unitText": "to taste"
+      },
       "item": {
         "@type": "Product",
         "name": [

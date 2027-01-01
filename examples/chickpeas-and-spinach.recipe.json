@@ -6,7 +6,7 @@
     }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.5",
+  "schemaVersion": "foodfold/0.6",
   "name": "Chickpeas and spinach",
   "description": "A Spanish dish of chickpeas and spinach with garlic, cumin and paprika.",
   "author": {
@@ -36,7 +36,7 @@
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 400, "unitCode": "GRM"}, "item": {"@type": "Product", "name": "chopped tomatoes, tinned"}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tsp"}, "item": {"@type": "Product", "name": "ground cumin"}},
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "tsp"}, "item": {"@type": "Product", "name": "smoked paprika"}},
-    {"@type": "HowToSupply", "item": {"@type": "Product", "name": "salt"}}
+    {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "unitText": "to taste"}, "item": {"@type": "Product", "name": "salt"}}
   ],
   "recipeInstructions": [
     {

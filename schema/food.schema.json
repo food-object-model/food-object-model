@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Foodfold, draft 0.5",
+  "title": "Foodfold, draft 0.6",
   "description": "Foods, amounts of foods, recipes and food lists, using only schema.org terms. Readers must ignore unknown properties.",
   "type": "object",
   "required": [
@@ -23,7 +23,7 @@
       ]
     },
     "schemaVersion": {
-      "const": "foodfold/0.5"
+      "const": "foodfold/0.6"
     },
     "@type": {
       "enum": [
@@ -123,24 +123,7 @@
           ]
         },
         "unitText": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/text",
-              "not": {
-                "$ref": "#/$defs/unitTextNotAllowed"
-              }
-            },
-            {
-              "$ref": "#/$defs/taggedText"
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "$ref": "#/$defs/taggedText"
-              }
-            }
-          ]
+          "$ref": "#/$defs/unitText"
         },
         "valueReference": {
           "$ref": "#/$defs/drainedWeight"
@@ -168,6 +151,16 @@
                 "required": [
                   "maxValue"
                 ]
+              },
+              {
+                "properties": {
+                  "unitText": {
+                    "const": "to taste"
+                  }
+                },
+                "required": [
+                  "unitText"
+                ]
               }
             ]
           }
@@ -178,8 +171,56 @@
             "maxValue"
           ],
           "not": {
-            "required": [
-              "value"
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "unitText": {
+                    "const": "to taste"
+                  }
+                },
+                "required": [
+                  "unitText"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "unitText": {
+              "const": "to taste"
+            }
+          },
+          "required": [
+            "unitText"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "minValue"
+                ]
+              },
+              {
+                "required": [
+                  "maxValue"
+                ]
+              },
+              {
+                "required": [
+                  "valueReference"
+                ]
+              }
             ]
           }
         }
@@ -457,6 +498,13 @@
           "items": {
             "$ref": "#/$defs/nutrient"
           }
+        },
+        "hasMeasurement": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/unitWeight"
+          }
         }
       }
     },
@@ -517,25 +565,7 @@
           }
         },
         "subjectOf": {
-          "type": "object",
-          "required": [
-            "@type",
-            "name"
-          ],
-          "properties": {
-            "@type": {
-              "const": "CreativeWork"
-            },
-            "name": {
-              "$ref": "#/$defs/text"
-            },
-            "url": {
-              "$ref": "#/$defs/url"
-            },
-            "datePublished": {
-              "$ref": "#/$defs/date"
-            }
-          }
+          "$ref": "#/$defs/source"
         }
       }
     },
@@ -895,6 +925,98 @@
           ]
         }
       ]
+    },
+    "unitText": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text",
+          "not": {
+            "$ref": "#/$defs/unitTextNotAllowed"
+          }
+        },
+        {
+          "$ref": "#/$defs/taggedText"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/taggedText"
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name"
+      ],
+      "properties": {
+        "@type": {
+          "const": "CreativeWork"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "datePublished": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "unitWeight": {
+      "description": "How much one of something weighs, or measures if it is a liquid: a whole item, or one of the unit in valueReference.",
+      "type": "object",
+      "required": [
+        "@type",
+        "value",
+        "unitCode",
+        "valueReference",
+        "subjectOf"
+      ],
+      "properties": {
+        "@type": {
+          "const": "QuantitativeValue"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitCode": {
+          "enum": [
+            "GRM",
+            "MLT"
+          ]
+        },
+        "valueReference": {
+          "type": "object",
+          "required": [
+            "@type",
+            "value"
+          ],
+          "properties": {
+            "@type": {
+              "const": "QuantitativeValue"
+            },
+            "value": {
+              "const": 1
+            },
+            "unitText": {
+              "$ref": "#/$defs/unitText",
+              "not": {
+                "const": "to taste"
+              }
+            },
+            "unitCode": false
+          }
+        },
+        "subjectOf": {
+          "$ref": "#/$defs/source"
+        }
+      }
     }
   }
 }
