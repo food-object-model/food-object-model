@@ -1,0 +1,42 @@
+name: Feedback on the format
+description: Report a problem, suggest a change, or answer an open question for version 1.0.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Short answers are fine, and only the second question needs one.
+
+        Issues are public, so please leave out anything private.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is this about?
+      description: The questions are explained in [Open questions for version 1.0](https://github.com/food-object-model/food-object-model/blob/main/docs/open-questions.md).
+      options:
+        - Something the format cannot describe
+        - A rule that is unclear or wrong
+        - The checker or the sample files
+        - "Question 1: recipes without a method"
+        - "Question 2: food databases"
+        - "Question 3: traces of a nutrient"
+        - "Question 4: several photos, authors or categories"
+        - "Question 5: optional ingredients"
+        - "Question 6: codes in linked data"
+        - Something else
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would you like to tell us?
+      description: What is the problem, or what should change?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Can you give an example?
+      description: The food, recipe or list you are trying to describe. Plain words, a link or JSON are all useful.
+  - type: input
+    id: use
+    attributes:
+      label: What would you use the format for?
+      description: Such as a recipe site, a shopping app or research.

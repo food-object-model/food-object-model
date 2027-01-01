@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "ItemList",
+  "schemaVersion": "food-object-model/0.7",
+  "name": "Shopping",
+  "itemListElement": [
+    {
+      "@type": "HowToSupply",
+      "requiredQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 3
+      },
+      "item": {
+        "@type": "Product",
+        "name": "carrot",
+        "hasMeasurement": [
+          {
+            "@type": "QuantitativeValue",
+            "value": 60,
+            "unitCode": "GRM",
+            "valueReference": {
+              "@type": "QuantitativeValue",
+              "value": 1
+            },
+            "subjectOf": {
+              "@type": "CreativeWork",
+              "name": "Example label, invented figures"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

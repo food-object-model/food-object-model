@@ -114,7 +114,9 @@ Save the file as `name-of-recipe.recipe.json`.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version, and whether older files are still valid.
 - [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.7. Earlier versions are in [schema/food-0.6.schema.json](schema/food-0.6.schema.json), [schema/food-0.5.schema.json](schema/food-0.5.schema.json), [schema/food-0.4.schema.json](schema/food-0.4.schema.json) and [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
 - [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
+- [samples/](samples): small files that should pass or fail, with the reason for each, for testing your own app in any language.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
+- [docs/open-questions.md](docs/open-questions.md): what needs settling before version 1.0. Your views are welcome.
 
 ## Check a file
 
@@ -124,6 +126,8 @@ python3 check_food.py examples/*.json
 ```
 
 Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3, 0.4, 0.5, 0.6 or 0.7.
+
+The checker also warns about any field that the version does not define, because a misspelt field name would otherwise go unnoticed. The file still passes, since files are allowed to carry other fields.
 
 [spec.md](spec.md) defines the standard. If the checker disagrees with it, the spec is right.
 

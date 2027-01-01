@@ -1,0 +1,12 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "Product",
+  "schemaVersion": "food-object-model/0.7",
+  "name": "tahini",
+  "gtin14": "4006381333931"
+}
