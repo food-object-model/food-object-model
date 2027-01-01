@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "@language": "en-GB"
+    }
+  ],
+  "@type": "Product",
+  "schemaVersion": "food-object-model/0.7",
+  "name": "tahini",
+  "hasMeasurement": [
+    {
+      "@type": "QuantitativeValue",
+      "value": 30,
+      "unitCode": "GRM",
+      "valueReference": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "serving"
+      },
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "name": "Example label, invented figures"
+      }
+    },
+    {
+      "@type": "QuantitativeValue",
+      "value": 15,
+      "unitCode": "GRM",
+      "valueReference": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitText": "tbsp"
+      },
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "name": "Example label, invented figures"
+      }
+    }
+  ]
+}

@@ -1,12 +1,14 @@
 import copy
 import json
 import pathlib
+import re
+import subprocess
 import sys
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from check_food import problems
+from check_food import problems, warnings
 
 
 def load(name):
@@ -230,6 +232,66 @@ class CheckFood(unittest.TestCase):
         for name, (base, change) in cases.items():
             with self.subTest(name):
                 self.check(base, change, False)
+
+    def test_samples(self):
+        index = json.loads((ROOT / "samples" / "index.json").read_text(encoding="utf-8"))
+        files = {p.relative_to(ROOT / "samples").as_posix() for p in (ROOT / "samples").glob("*/*.json")}
+        self.assertEqual(sorted(s["file"] for s in index), sorted(files))
+        headings = re.findall(r"^#+ (.+)$", (ROOT / "spec.md").read_text(encoding="utf-8"), re.M)
+        sections = {re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") for h in headings}
+        for sample in index:
+            with self.subTest(sample["file"]):
+                data = json.loads((ROOT / "samples" / sample["file"]).read_text(encoding="utf-8"))
+                self.assertEqual(problems(data) == [], sample["valid"], problems(data))
+                self.assertEqual(sample["file"].startswith("valid/"), sample["valid"])
+                self.assertEqual([f"{w.split(': ')[0]}.{w.split(chr(39))[1]}" for w in warnings(data)],
+                                 sample.get("unrecognised", []))
+                self.assertIn(sample["spec"], sections)
+
+    def test_examples_have_no_warnings(self):
+        for path in sorted((ROOT / "examples").glob("*.json")):
+            with self.subTest(path.name):
+                self.assertEqual(warnings(json.loads(path.read_text(encoding="utf-8"))), [])
+
+    def test_warnings(self):
+        def rename(holder, old, new):
+            holder[new] = holder.pop(old)
+
+        ignored = "is not defined here, so apps will ignore it."
+        cases = {
+            "misspelt amount": (SOUP, lambda d: rename(d["supply"][0], "requiredQuantity", "requiredQuantitty"), [
+                f"$.supply[0]: the field 'requiredQuantitty' {ignored} Did you mean 'requiredQuantity'?"]),
+            "misspelt required field, which is also a problem": (SOUP, lambda d: rename(d, "recipeYield", "recipeYeild"), [
+                f"$: the field 'recipeYeild' {ignored} Did you mean 'recipeYield'?"]),
+            "unknown field, without looking inside it": (TAHINI, lambda d: d.update(review={"stars": 5}), [
+                f"$: the field 'review' {ignored}"]),
+            "inside an included recipe": (LUNCH, lambda d: d["itemListElement"][0].update(
+                item={**copy.deepcopy(EMBEDDED_SOUP), "cooktime": "PT1M"}), [
+                f"$.itemListElement[0].item: the field 'cooktime' {ignored}"]),
+            "field of a section in a step": (SOUP, lambda d: d["recipeInstructions"][0].update(itemListElement=[]), [
+                f"$.recipeInstructions[0]: the field 'itemListElement' {ignored}"]),
+            "0.3 file with a drained weight": (CHICKPEAS, as_0_3, [
+                f"$.supply[{i}].requiredQuantity: the field 'valueReference' {ignored}"
+                for i, e in enumerate(CHICKPEAS["supply"]) if "valueReference" in e.get("requiredQuantity", {})]),
+            "0.4 file, where nutrition is left open": (SOUP, lambda d: (identify_all(d), as_0_4(d)), []),
+            "unknown type, which is only a problem": (SOUP, lambda d: d.update({"@type": "Food"}), []),
+            "amount without a type, which is only a problem": (SOUP, lambda d: amount(d).pop("@type"), []),
+        }
+        for name, (base, change, expected) in cases.items():
+            with self.subTest(name):
+                data = copy.deepcopy(base)
+                change(data)
+                self.assertEqual(warnings(data), expected)
+        for data in ([], None, 3, {}, {"@type": ["Recipe"]}, {"@type": "Recipe", "supply": {"a": 1}}):
+            with self.subTest(data):
+                self.assertEqual(warnings(data), [])
+
+    def test_a_warning_does_not_fail_the_file(self):
+        sample = ROOT / "samples" / "valid" / "misspelt-field.json"
+        run = subprocess.run([sys.executable, ROOT / "check_food.py", sample], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertTrue(run.stdout.startswith("OK "))
+        self.assertIn("Warning: $.supply[0]: the field 'requiredQuantitty'", run.stdout)
 
     def test_readme_example_is_the_soup_file(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
