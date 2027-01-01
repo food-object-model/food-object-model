@@ -8,10 +8,10 @@ The standard is an early draft, so the most useful contributions are problems an
 
 ## Who decides
 
-For now, the owner of this repository, [steview](https://github.com/steview), decides what goes into the standard. This will be looked at again before version 1.0, or sooner if other people and organisations come to depend on the format.
+For now, the founder of the standard, who runs the GitHub organisation that holds this repository, decides what goes into the standard. This will be looked at again before version 1.0, or sooner if other people and organisations come to depend on the format.
 
 1. **Propose.** Open an issue that says what the format cannot do today, with an example.
-2. **Discuss.** Anyone can comment. The owner accepts or declines the proposal in the issue, and gives the reason.
+2. **Discuss.** Anyone can comment. The founder accepts or declines the proposal in the issue, and gives the reason.
 3. **Change.** An accepted proposal becomes a pull request. Any change to what a valid file can contain, or to what a field means, gets a new version number and an entry in [CHANGELOG.md](CHANGELOG.md).
 4. **Keep.** The rules of a released version never change.
 
