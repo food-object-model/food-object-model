@@ -84,7 +84,6 @@ The repository holds:
 ## Open questions
 
 - [x] Choose the name: Food Object Model
-- [x] Check the name for trademarks and web domains: on 1 January 2027, a search of the UK, EU and US registers found no close live trademark, and a web domain was registered. This was not a legal opinion
 - [ ] Read the Data Food Consortium standard: what it models and where it stops
 - [ ] Decide how the standard covers supermarkets, given the Data Food Consortium's focus on local producers
 - [x] Choose licences for the spec and the code: Apache License 2.0 for everything
