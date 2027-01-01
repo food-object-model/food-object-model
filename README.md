@@ -1,8 +1,10 @@
-# Food Interchange Standard
+# Foodfold
 
-A free, open standard for moving food data between apps, recipe creators, supermarkets and health platforms. "Food Interchange Standard" is a working name.
+**An open format for sharing foods, recipes and lists between apps.**
 
-**Status: early draft (0.4).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Foodfold is a free standard for moving food data between apps, recipe creators, supermarkets and health platforms. Before version 0.5 it was called the Food Interchange Standard.
+
+**Status: early draft (0.5).** The format will change before version 1.0, so expect to update any files you make with it. Feedback is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
@@ -34,7 +36,7 @@ This section is enough for a person, an app or an AI assistant to write a valid 
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "food-interchange/0.4",
+  "schemaVersion": "foodfold/0.5",
   "name": "Simple tomato soup",
   "author": {
     "@type": "Person",
@@ -80,12 +82,12 @@ This section is enough for a person, an app or an AI assistant to write a valid 
 2. Set `@language` to the language the recipe is written in, such as `en-GB` or `fr`.
 3. `recipeYield` is a list. Its first entry is the number of servings, as digits in quotes.
 4. `recipeIngredient` is the ingredient list as a person would read it. `supply` is the same list as data, with the same number of entries in the same order.
-5. In each `supply` entry, `item` names only the food. Preparation goes in `description`, and the amount goes in `requiredQuantity`. Leave out `requiredQuantity` for amounts such as "to taste".
+5. In each `supply` entry, `item` names only the food. Keep words that change which food it is, such as fresh, dried, tinned, frozen, smoked or ground: `fresh parsley`, not `parsley`. Preparation done while cooking, such as `finely chopped`, goes in `description`, and the amount goes in `requiredQuantity`. Leave out `requiredQuantity` for amounts such as "to taste".
 6. `value` is a number, such as `0.5`. A range uses `minValue` and `maxValue` instead.
 7. Grams, kilograms, millilitres and litres use `unitCode`: `GRM`, `KGM`, `MLT` or `LTR`. Other units use `unitText`: `tsp`, `tbsp`, or a singular word such as `clove`. Never use both. Whole items, such as 2 onions, have only a `value`.
-8. Convert cups, ounces, pounds and pints to grams or millilitres. Give the total weight of tins and packs. If the liquid is drained off, as with tinned beans, add `"valueReference": { "@type": "PropertyValue", "propertyID": "drainedWeight", "value": 240, "unitCode": "GRM" }` inside `requiredQuantity`, with the drained weight from the label. If that weight is not known, leave out its `value` and `unitCode`.
+8. Convert cups, ounces, fluid ounces, pounds, pints, quarts and any other unit of weight or volume to grams or millilitres. Give the total weight of tins and packs. If the liquid is drained off, as with tinned beans, add `"valueReference": { "@type": "PropertyValue", "propertyID": "drainedWeight", "value": 240, "unitCode": "GRM" }` inside `requiredQuantity`, with the drained weight from the label. If that weight is not known, leave out its `value` and `unitCode`.
 9. Times are written like `PT25M` or `PT1H30M`. Leave out a time that is not known.
-10. Never guess. Leave out nutrition figures, barcodes and food codes unless a real source gives them, and ask for the number of servings if it is missing. Never claim that a recipe is safe for an allergy.
+10. Never guess. Include `nutrition` only when it is calculated from identified foods, as [spec.md](spec.md#nutrition-of-a-recipe) describes. Its figures are for one serving. Leave out barcodes and food codes unless a real source gives them, and ask for the number of servings if it is missing. Never claim that a recipe is safe for an allergy.
 
 Save the file as `name-of-recipe.recipe.json`.
 
@@ -93,7 +95,7 @@ Save the file as `name-of-recipe.recipe.json`.
 
 - [spec.md](spec.md): the draft specification.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version, and whether older files are still valid.
-- [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.4. The schema for 0.3 is [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
+- [schema/food.schema.json](schema/food.schema.json): the JSON Schema for 0.5. Earlier versions are in [schema/food-0.4.schema.json](schema/food-0.4.schema.json) and [schema/food-0.3.schema.json](schema/food-0.3.schema.json).
 - [examples/](examples): four recipes (one in French and English), a food, a meal and a shopping list.
 - [check_food.py](check_food.py): checks files against the schema and the rules a schema cannot express.
 
@@ -104,7 +106,7 @@ pip install jsonschema
 python3 check_food.py examples/*.json
 ```
 
-Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3 or 0.4.
+Each file is checked against the rules of the version in its `schemaVersion`, which can be 0.3, 0.4 or 0.5.
 
 [spec.md](spec.md) defines the standard. If the checker disagrees with it, the spec is right.
 

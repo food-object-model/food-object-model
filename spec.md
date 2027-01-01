@@ -1,6 +1,8 @@
-# Food Interchange Standard: draft 0.4
+# Foodfold: draft 0.5
 
-31 December 2026
+An open format for sharing foods, recipes and lists between apps.
+
+1 January 2027
 
 The standard describes any food, and wraps it in an entry that says how much of it. Recipes, meals and shopping lists are all collections of those entries, and a recipe is itself a food, so it can sit inside another entry.
 
@@ -29,7 +31,7 @@ An entry has the same shape wherever it appears. This one is a serving of soup, 
 
 All of these are [existing schema.org terms](https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/schema.ttl). `HowToSupply` is an awkward name for something on a shopping list, but it is the schema.org list entry that carries a quantity, and using it avoids inventing a vocabulary.
 
-A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `food-interchange/0.4`.
+A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `foodfold/0.5`.
 
 ## Languages
 
@@ -87,18 +89,56 @@ A food can carry its nutrients in `additionalProperty`. Each value has an [INFOO
 }
 ```
 
+The value is a number, and `unitCode` is one of these:
+
+| Code | Unit |
+| --- | --- |
+| `KJO` | Kilojoules |
+| `E14` | Kilocalories |
+| `GRM` | Grams |
+| `MGM` | Milligrams |
+| `MC` | Micrograms |
+
+## Nutrition of a recipe
+
 A recipe's nutrition is always calculated from its foods. It can be included only when every ingredient has a barcode or food code, or is a linked recipe.
+
+It goes in `nutrition`, and every figure is for one serving: the total for all the ingredients, divided by the number of servings in `recipeYield`. The figures here are invented:
+
+```json
+"nutrition": {
+  "@type": "NutritionInformation",
+  "servingSize": "350 g",
+  "calories": "320 kcal",
+  "fatContent": "12.5 g",
+  "proteinContent": "14 g",
+  "sodiumContent": "480 mg"
+}
+```
+
+| Field | Written as |
+| --- | --- |
+| `calories` | Kilocalories, such as `320 kcal` |
+| `fatContent`, `saturatedFatContent`, `unsaturatedFatContent`, `transFatContent`, `carbohydrateContent`, `sugarContent`, `fiberContent`, `proteinContent` | Grams, such as `12.5 g` |
+| `sodiumContent`, `cholesterolContent` | Milligrams, such as `480 mg` |
+| `servingSize` | Optional: how much one serving weighs or measures, such as `350 g` or `250 ml` |
+
+- Each value is text: a number with a full stop for any decimals, one space, then the unit. schema.org defines these fields as text, unlike the amounts elsewhere in a file.
+- Include at least one figure. Leave out any that is not known, because a missing figure means unknown and not zero.
+- `servingSize` does not change what the figures are for. They are for one serving, never per 100 g.
+- An ingredient with no amount, such as salt to taste, is not counted. If a recipe has salt with no amount, leave out `sodiumContent`.
 
 ## Amounts
 
 - `value` is a number. A range uses `minValue` and `maxValue`.
 - Metric amounts use `unitCode`: `GRM`, `KGM`, `MLT` or `LTR`.
-- Other amounts use `unitText`: `tsp` (5 ml), `tbsp` (15 ml), `serving`, or a word such as `clove` or `slice`. An amount never has both.
+- Other amounts use `unitText`: `tsp` (5 ml), `tbsp` (15 ml), `serving`, or a word such as `clove` or `slice`. The first three are written exactly like that, in small letters. An amount never has both `unitCode` and `unitText`.
 - A whole item, such as 2 onions, has only a `value`. Salt to taste has no `requiredQuantity`.
-- Cups, ounces, pounds and pints are converted to metric, because cups and pints differ between countries.
+- `unitText` never holds any other unit of weight or volume, however it is spelled or capitalised. Cups, ounces, fluid ounces, pounds, pints, quarts and gallons are converted to metric, because several of them differ between countries. Metric units without a code are converted to one that has one, so 2 dl is 200 `MLT`.
 - Tins and packs of a known size give their total weight: two 400 g tins are 800 `GRM`.
 - If liquid is drained off before use, as with tinned beans, the amount is still the total weight, and `valueReference` gives the drained weight (see below).
 - Preparation, such as `finely chopped`, goes in the entry's `description`, because it describes this use of the food and not the food itself.
+- Words that change which food it is stay in the food's `name`, such as fresh, dried, tinned, frozen, smoked or ground. `fresh parsley` and `dried parsley` are different foods, with different weights and nutrition. If the ingredient line has such a word, the `name` has it too.
 
 ### Drained weight
 
@@ -133,6 +173,7 @@ A 400 g tin of chickpeas holds about 240 g of chickpeas. The total weight is wha
 | `dateCreated`, `dateModified` | No | Dates such as `2026-12-27` |
 | `isBasedOn`, `image` | No | Web addresses of the original recipe and a photo |
 | `tool` | No | List of equipment names |
+| `nutrition` | No | Figures for one serving: see [Nutrition of a recipe](#nutrition-of-a-recipe) |
 
 ## Rules for writers and readers
 
@@ -152,11 +193,7 @@ A 400 g tin of chickpeas holds about 240 g of chickpeas. The total weight is wha
 
 The seven example files (four recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
 
-The checker also accepts files marked `food-interchange/0.3`, and checks them against the rules of 0.3. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
-
-## Open decisions
-
-- [ ] Final name for the standard. The working name appears in every file through `schemaVersion`.
+The checker also accepts files marked `food-interchange/0.4` or `food-interchange/0.3`, and checks each against the rules of its own version. Those versions used the working name, Food Interchange Standard. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Left for later versions
 

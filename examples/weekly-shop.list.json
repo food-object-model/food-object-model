@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "ItemList",
-  "schemaVersion": "food-interchange/0.4",
+  "schemaVersion": "foodfold/0.5",
   "name": "Weekly shop",
   "itemListElement": [
     {"@type": "HowToSupply", "requiredQuantity": {"@type": "QuantitativeValue", "value": 6}, "item": {"@type": "Product", "name": "onion"}},

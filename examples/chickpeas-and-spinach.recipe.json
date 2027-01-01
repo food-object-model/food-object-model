@@ -6,7 +6,7 @@
     }
   ],
   "@type": "Recipe",
-  "schemaVersion": "food-interchange/0.4",
+  "schemaVersion": "foodfold/0.5",
   "name": "Chickpeas and spinach",
   "description": "A Spanish dish of chickpeas and spinach with garlic, cumin and paprika.",
   "author": {
