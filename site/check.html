@@ -1,4 +1,4 @@
-<section><div class="in">
+<section>
 <h1>Check a file</h1>
 <p class="lead">Find out whether a recipe, food or list follows the rules of the Food Object Model.</p>
 <p>Your file is checked on your own device and is never uploaded. The first check takes longer, because the checker has to download.</p>
@@ -12,14 +12,12 @@
 <noscript><p><strong>This page needs JavaScript.</strong> You can also <a href="{{repo}}#check-a-file">run the checker yourself</a>.</p></noscript>
 <p role="status" id="status"></p>
 <div id="result"></div>
-</div></section>
-<section class="tint"><div class="in two">
+</section>
+<section>
 <h2>What it can and can’t tell you</h2>
-<div>
 <p>This is the same checker that the standard uses, and it gives the same answers. Each file is checked against the rules of its own version, from {{oldest}} to {{version}}.</p>
 <p>It checks how a file is written, and not whether the recipe is a good one. It can’t tell whether an amount or a nutrition figure is right, or whether a food is safe for an allergy.</p>
 <p>It also warns about fields it doesn’t recognise, because they are often spelling mistakes. A file with only warnings still passes.</p>
 <p>If the checker disagrees with <a href="rules.html">the rules</a>, the rules are right. Please <a href="{{repo}}/issues/new?template=feedback.yml">report it on GitHub</a>.</p>
-</div>
-</div></section>
+</section>
 <script type="module" src="check.js"></script>

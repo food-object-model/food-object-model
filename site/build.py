@@ -33,7 +33,12 @@ NPM = "https://registry.npmjs.org/"
 PYPI = "https://files.pythonhosted.org/packages/"
 # Everything from elsewhere, at a fixed version and with its SHA-256. The site serves its own copies.
 PYODIDE = (NPM + "pyodide/-/pyodide-314.0.8.tgz", "9a52704e0ae5b07aaacb8e4fed9f1658e8024694a078695ea45ac79dee4cefcb")
-FONT = (NPM + "@fontsource-variable/libre-franklin/-/libre-franklin-6.0.3.tgz", "6dccebf5d4b2cf7cbdb7f31fdaace4d8d044703c37084e7d0fe0b439e407f3d9")
+FONTS = {
+    "sans": ((NPM + "@fontsource-variable/ibm-plex-sans/-/ibm-plex-sans-6.0.3.tgz", "cab2ec74c71717b6a9b69e5d89cad9ed1edf4db0044c49ffd663f57309287a7c"),
+             "ibm-plex-sans-latin-wght-normal.woff2"),
+    "mono": ((NPM + "@fontsource/ibm-plex-mono/-/ibm-plex-mono-6.0.2.tgz", "6c7b9eeb8258a803a86f0bd4edcd22c573cc6079aeaf2b8683c861d5740f64a4"),
+             "ibm-plex-mono-latin-400-normal.woff2"),
+}
 WHEELS = [
     (PYPI + "69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl", "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"),
     (PYPI + "64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"),
@@ -107,8 +112,8 @@ def rules():
     body = markdown.renderer.render(tokens, markdown.options, {})
     body = body.replace("<table>", '<div class="wide" tabindex="0" role="group" aria-label="Table"><table>').replace("</table>", "</table></div>")
     body = body.replace("<pre>", '<pre tabindex="0" role="group" aria-label="Example">')
-    return (f'<article><div class="in"><nav class="contents" aria-label="Sections"><h2 style="margin:0;font-size:1.1875rem">Sections</h2>'
-            f'<ul>{"".join(contents)}</ul></nav><div>{body}</div></div></article>')
+    sections = f'<nav class="contents" aria-label="Sections"><p>Sections</p><ul>{"".join(contents)}</ul></nav>'
+    return f"<article>{body.replace('</h1>', '</h1>' + sections, 1)}</article>", sections
 
 
 def amount(entry):
@@ -130,14 +135,24 @@ def food(entry):
     return entry["item"]["name"] + (f" ({brand['name']})" if brand else "")
 
 
+def code(field, value):
+    """One field of a file, with everything that isn't JSON's own punctuation or a type marked."""
+    text = html.escape(json.dumps({field: value} if field else value, ensure_ascii=False, indent=2), quote=False)
+    if field:
+        text = re.sub(r"^  ", "", text[2:-2], flags=re.MULTILINE)
+    text = re.sub(r'((?:^|(?<=: ))(?:"(?!QuantitativeValue|Product)[^"]*"|[\d.]+))(?=,?$)', r"<mark>\1</mark>", text, flags=re.MULTILINE)
+    return f"<pre><code>{text}</code></pre>"
+
+
 def label(recipe):
-    """The first ingredient, taken apart."""
-    entry, rows = recipe["supply"][0], ""
-    for name, field, value in (("Amount", "requiredQuantity", amount(entry)), ("Food", "item", food(entry)),
-                               ("Preparation", "description", entry["description"])):
-        rows += f"<div><dt>{name} <code>{field}</code></dt><dd>{html.escape(value)}</dd></div>"
-    return (f'<figure class="label"><figcaption>One ingredient, as data</figcaption><p>{html.escape(recipe["recipeIngredient"][0])}</p>'
-            f"<dl>{rows}</dl><p>An app can read each part without having to guess.</p></figure>")
+    """The first ingredient, taken apart: each part in words, beside the same part of the file."""
+    entry, line = recipe["supply"][0], recipe["recipeIngredient"][0]
+    rows = (("As people read it", line, code(None, line)), ("Amount", amount(entry), code("requiredQuantity", entry["requiredQuantity"])),
+            ("Food", food(entry), code("item", entry["item"])),
+            ("Preparation", entry["description"], code("description", entry["description"])))
+    return ('<figure class="parts"><figcaption>One ingredient in words, and how the file holds it</figcaption><dl>'
+            + "".join(f"<div><dt><b>{name}</b> <span>{html.escape(words)}</span></dt><dd>{data}</dd></div>" for name, words, data in rows)
+            + "</dl></figure>")
 
 
 def ingredients(recipe):
@@ -151,7 +166,7 @@ def ingredients(recipe):
             f'<th scope="col">Food</th><th scope="col">Preparation</th></tr></thead><tbody>{rows}</tbody></table>')
 
 
-def page(name, body):
+def page(name, body, sections=""):
     title, description = PAGES[name]
     address = ADDRESS + ("" if name == "index.html" else name)
     about = {"@context": "https://schema.org", "@type": "WebSite" if name == "index.html" else "WebPage", "name": title.split(":")[0]
@@ -172,19 +187,21 @@ def page(name, body):
 <meta property="og:url" content="{address}">
 <meta property="og:site_name" content="Food Object Model">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>{re.sub(r"\s*\n\s*", "", (SITE / "style.css").read_text(encoding="utf-8"))}</style>
 <script type="application/ld+json">{json.dumps(about)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header><div class="in"><a class="brand" href="./">Food Object Model</a>
-<nav aria-label="Main"><ul>{links}<li><a href="{REPO}">GitHub</a></li></ul></nav></div></header>
+<div class="frame">
+<header><a class="brand" href="./">Food Object Model</a><p class="version">draft {VERSION}</p>
+<nav aria-label="Main"><ul class="links">{links}<li><a href="{REPO}">GitHub</a></li></ul></nav>{sections}</header>
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer><div class="in"><p>Food Object Model, draft {VERSION}. Free to use under the <a href="{REPO}/blob/main/LICENSE">Apache License 2.0</a>.</p>
-<ul><li><a href="{REPO}">Repository</a></li><li><a href="{REPO}/blob/main/CHANGELOG.md">What has changed</a></li><li><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a></li><li><a href="licences.txt">Software used by this site</a></li></ul></div></footer>
+<footer><p>Food Object Model, draft {VERSION}. Free to use under the <a href="{REPO}/blob/main/LICENSE">Apache License 2.0</a>.</p>
+<ul class="links"><li><a href="{REPO}">Repository</a></li><li><a href="{REPO}/blob/main/CHANGELOG.md">What has changed</a></li><li><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a></li><li><a href="licences.txt">Software used by this site</a></li></ul></footer>
+</div>
 </body>
 </html>
 """
@@ -229,17 +246,19 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     for name in PAGES:
-        (OUT / name).write_text(page(name, rules() if name == "rules.html" else fill(name, values)), encoding="utf-8")
+        (OUT / name).write_text(page(name, *(rules() if name == "rules.html" else [fill(name, values)])), encoding="utf-8")
     for name in ("check.js", "checker.js", "worker.js", "copy.js", "icon.svg"):
         shutil.copy(SITE / name, OUT)
     shutil.copy(ROOT / "examples" / EXAMPLE, OUT / "example.json")
     shutil.copy(ROOT / "samples/invalid/amount-in-cups.json", OUT / "mistake.json")
     (OUT / "instructions.md").write_text(with_full_links(section(readme, "Write a recipe file")) + "\n", encoding="utf-8")
-    font = from_npm(FONT, ["files/libre-franklin-latin-wght-normal.woff2", "LICENSE"])
-    (OUT / "font.woff2").write_bytes(font["files/libre-franklin-latin-wght-normal.woff2"])
-    licences = [f"Libre Franklin\n\n{font['LICENSE'].decode()}",
-                "Pyodide, which includes Python\n\nMozilla Public License 2.0. Source and licences: https://github.com/pyodide/pyodide",
-                *checker()]
+    licences = []
+    for name, (source, file) in FONTS.items():
+        font = from_npm(source, [f"files/{file}", "LICENSE"])
+        (OUT / f"{name}.woff2").write_bytes(font[f"files/{file}"])
+        licences.append(f"{file.split('-latin')[0]}\n\n{font['LICENSE'].decode()}")
+    licences += ["Pyodide, which includes Python\n\nMozilla Public License 2.0. Source and licences: https://github.com/pyodide/pyodide",
+                 *checker()]
     (OUT / "licences.txt").write_text(("\n\n" + "-" * 72 + "\n\n").join(licences), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}sitemap.xml\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

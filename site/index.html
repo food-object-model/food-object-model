@@ -1,29 +1,23 @@
-<div class="hero"><div class="in">
-<div>
+<section>
 <h1>Food Object Model</h1>
 <p class="lead">{{tagline}} Anyone can use it, for free.</p>
 <p>It is an early draft, version {{version}}, and it will change before version 1.0.</p>
 <p class="actions"><a class="button" href="#recipe">Get a recipe in the format</a><a class="button plain" href="check.html">Check a file</a></p>
-</div>
 {{label}}
-</div></div>
+</section>
 
-<section aria-labelledby="what"><div class="in">
-<div class="two">
+<section aria-labelledby="what">
 <h2 id="what">What it is for</h2>
-<div>
 <p>Most recipes hold their ingredients as lines of text. A person can read “2 x 400 g tins chopped tomatoes”, but an app has to guess what it means before it can add it to a shopping list or change the number of servings.</p>
 <p>A Food Object Model file keeps the line that people read and adds the amount, the food and the preparation as data. Foods, meals and shopping lists are written in the same way, in any language.</p>
+<div class="uses">
+<div><h3>If you cook</h3><div><p>Ask an AI assistant to write a recipe in the format, then open it in an app that supports it. Apps have to add support first, so check that yours has.</p><p><a href="#recipe">Ask for a recipe</a></p></div></div>
+<div><h3>If you publish recipes</h3><div><p>The files use the same schema.org terms that recipe websites already use. They also name the author, and link to the original recipe if it was adapted.</p><p><a href="#example">See an example recipe</a></p></div></div>
+<div><h3>If you make an app</h3><div><p>There is a written standard, a schema, a checker, and sample files to test your app with. The licence allows commercial use.</p><p><a href="rules.html">Read the rules</a></p><p><a href="{{repo}}#how-it-compares">See how it compares with other formats</a></p></div></div>
 </div>
-</div>
-<div class="cols">
-<div><h3>If you cook</h3><p>Ask an AI assistant to write a recipe in the format, then open it in an app that supports it. Apps have to add support first, so check that yours has.</p><p><a href="#recipe">Ask for a recipe</a></p></div>
-<div><h3>If you publish recipes</h3><p>The files use the same schema.org terms that recipe websites already use. They also name the author, and link to the original recipe if it was adapted.</p><p><a href="#example">See an example recipe</a></p></div>
-<div><h3>If you make an app</h3><p>There is a written standard, a schema, a checker, and sample files to test your app with. The licence allows commercial use.</p><p><a href="rules.html">Read the rules</a></p><p><a href="{{repo}}#how-it-compares">See how it compares with other formats</a></p></div>
-</div>
-</div></section>
+</section>
 
-<section id="example" aria-labelledby="example-title" class="tint"><div class="in">
+<section id="example" aria-labelledby="example-title">
 <h2 id="example-title">An example recipe: {{recipe_name}}</h2>
 <p>Each ingredient is written twice: once as a line to read, and once as data. An amount can be a number, a range, “to taste”, or not known. A missing amount is never treated as zero.</p>
 {{ingredients}}
@@ -31,14 +25,11 @@
 <pre tabindex="0" role="group" aria-label="The whole example file"><code>{{recipe_file}}</code></pre>
 </details>
 <p><a href="{{repo}}/tree/main/examples">More examples</a>, including a food, a meal, a shopping list and a recipe in two languages.</p>
-</div></section>
+</section>
 
-<section id="recipe" aria-labelledby="recipe-title"><div class="in two">
-<div>
+<section id="recipe" aria-labelledby="recipe-title">
 <h2 id="recipe-title">Ask an AI assistant for a recipe</h2>
 <p>Any assistant that can read a web page can write a file. Change the dish and the number of people to what you want.</p>
-</div>
-<div>
 <blockquote id="request"><p>Write a recipe for ratatouille for 4 people as a Food Object Model file. First read the section “Write a recipe file” at {{repo}} and follow it exactly.</p></blockquote>
 <p class="actions"><button type="button" data-copy="#request">Copy the request</button></p>
 <p role="status" id="copied"></p>
@@ -47,15 +38,12 @@
 <p class="actions"><button type="button" class="plain" data-copy="instructions.md">Copy the full instructions</button></p>
 <h3>Then check the file</h3>
 <p>Assistants make mistakes. <a href="check.html">Check the file here</a>, and read the recipe yourself before you cook it.</p>
-</div>
-</div></section>
+</section>
 
-<section id="feedback" aria-labelledby="feedback-title" class="tint"><div class="in two">
+<section id="feedback" aria-labelledby="feedback-title">
 <h2 id="feedback-title">Help to improve it</h2>
-<div>
 <p>The most useful feedback is a recipe, food or list that the format can’t describe, or a rule that isn’t clear. Short answers are fine.</p>
 <p class="actions"><a class="button" href="{{repo}}/issues/new?template=feedback.yml">Give feedback on GitHub</a></p>
 <p>You need a free GitHub account, and what you write there is public. You can also read the <a href="{{repo}}/blob/main/docs/open-questions.md">questions to settle before version 1.0</a>.</p>
-</div>
-</div></section>
+</section>
 <script src="copy.js" defer></script>
