@@ -5,7 +5,7 @@ let opened = null; // the bytes of an opened file, until its text is edited
 
 function start() {
   if (worker) return;
-  worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
+  worker = new Worker("worker.js", { type: "module" });
   worker.onmessage = ({ data }) => (data.report ? show(data.report) : fail(data.failed));
   worker.onerror = () => fail("load");
 }

@@ -87,6 +87,20 @@ console.log("No accessibility problems found by axe, in light and dark, at 320 a
   console.log("The checker page works with only a keyboard, and sends nothing.");
 }
 
+{
+  // The buttons work as soon as they can be seen, even while other files are still on their way.
+  const page = await browser.newPage();
+  await page.route(/\.(js|woff2)$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.goto(`${site}check.html`, { waitUntil: "commit" });
+  await page.getByRole("button", { name: "one with a mistake" }).click();
+  await page.getByRole("heading", { name: "1 problem" }).waitFor({ timeout: 15000 });
+  await page.close();
+  console.log("The checker page works on a slow connection.");
+}
+
 const lowest = { performance: 95, accessibility: 100, "best-practices": 100, seo: 100 };
 for (const name of pages) {
   for (const [kind, config] of [["phone", undefined], ["desktop", desktopConfig]]) {
