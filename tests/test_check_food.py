@@ -52,6 +52,10 @@ def as_0_5(data):
     data["schemaVersion"] = "foodfold/0.5"
 
 
+def as_0_6(data):
+    data["schemaVersion"] = "foodfold/0.6"
+
+
 def to_taste(**extra):
     """Make the soup's oil "to taste", plus anything extra in the amount."""
     return lambda d: d["supply"][0].update(
@@ -120,6 +124,8 @@ class CheckFood(unittest.TestCase):
                 as_0_5(d), amount(d).update(unitText="To taste"))),
             "0.5 file, where a unit weight has no meaning": (TAHINI, lambda d: (
                 as_0_5(d), d.update(hasMeasurement="heavy"))),
+            "0.6 file": (SOUP, as_0_6),
+            "0.6 file with a unit weight": (TAHINI, as_0_6),
             "to taste": (SOUP, to_taste()),
             "amount not known": (SOUP, lambda d: d["supply"][0].pop("requiredQuantity")),
             "nutrition with an ingredient to taste": (SOUP, lambda d: (to_taste()(d), identify_all(d))),
@@ -153,7 +159,7 @@ class CheckFood(unittest.TestCase):
             "nutrient per serving": (TAHINI, lambda d: d["additionalProperty"][0]["valueReference"].update(value=30)),
             "wrong barcode check digit": (TAHINI, lambda d: d.update(gtin14="05000000000001")),
             "version before 0.3": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.2")),
-            "version not released": (SOUP, lambda d: d.update(schemaVersion="foodfold/0.7")),
+            "version not released": (SOUP, lambda d: d.update(schemaVersion="food-object-model/0.8")),
             "0.3 file with a backwards range": (SOUP, lambda d: (
                 as_0_3(d), amount(d).pop("value"), amount(d).update(minValue=3, maxValue=2))),
             "0.3 file with cups": (SOUP, lambda d: (as_0_3(d), amount(d).update(unitText="cup"))),
@@ -168,7 +174,9 @@ class CheckFood(unittest.TestCase):
             "drained weight without a unit": (CHICKPEAS, lambda d: drained(d).pop("unitCode")),
             "nutrition with an unknown drained weight": (CHICKPEAS, lambda d: (
                 identify_all(d), drained(d).pop("value"), drained(d).pop("unitCode"))),
-            "old name with the new number": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.5")),
+            "first name with the number of the second": (SOUP, lambda d: d.update(schemaVersion="food-interchange/0.5")),
+            "old name with the new number": (SOUP, lambda d: d.update(schemaVersion="foodfold/0.7")),
+            "new name with an old number": (SOUP, lambda d: d.update(schemaVersion="food-object-model/0.6")),
             "0.4 file with cups": (SOUP, lambda d: (as_0_4(d), amount(d).update(unitText="cup"))),
             "0.4 file with a drained weight above the total": (CHICKPEAS, lambda d: (
                 as_0_4(d), drained(d).update(value=1, unitCode="KGM"))),
@@ -187,6 +195,11 @@ class CheckFood(unittest.TestCase):
             "linked recipe with a damaged supply": (LUNCH, lambda d: d["itemListElement"][0]["item"].update(supply=["2 onions"])),
             "0.5 file with quarts": (SOUP, lambda d: (as_0_5(d), amount(d).update(unitText="quart"))),
             "0.5 file with an amount but no number": (SOUP, lambda d: (as_0_5(d), to_taste()(d))),
+            "0.6 file with quarts": (SOUP, lambda d: (as_0_6(d), amount(d).update(unitText="quart"))),
+            "0.6 file with an unknown amount and nutrition": (SOUP, lambda d: (
+                as_0_6(d), identify_all(d), d["supply"][0].pop("requiredQuantity"))),
+            "0.6 file with two weights for one unit": (TAHINI, lambda d: (
+                as_0_6(d), unit_weight(d)["valueReference"].update(unitText="tbsp"))),
             "to taste with a number": (SOUP, to_taste(value=1)),
             "to taste with a range": (SOUP, to_taste(minValue=1, maxValue=2)),
             "to taste with a drained weight": (SOUP, to_taste(

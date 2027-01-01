@@ -2,6 +2,12 @@
 
 Any change to what a valid file can contain, or to what a field means, gets a new version number.
 
+## 0.7 (1 January 2027)
+
+- **New name: Food Object Model.** It replaces Foodfold. `schemaVersion` is now `food-object-model/0.7`, where 0.5 and 0.6 began with `foodfold/`. Nothing else has changed.
+
+**Older files:** files marked `foodfold/0.6`, `foodfold/0.5`, `food-interchange/0.4` or `food-interchange/0.3` are still valid, and the checker still checks each against the rules of its own version. To move a 0.6 file to 0.7, set `schemaVersion` to `food-object-model/0.7`.
+
 ## 0.6 (1 January 2027)
 
 - **Added the weight of one item or serving.** A food can say what one of it weighs in `hasMeasurement`, so that an app can turn 2 onions into grams. Each weight is for the part that is eaten, and must name its source. See [The weight of one item or serving](spec.md#the-weight-of-one-item-or-serving).

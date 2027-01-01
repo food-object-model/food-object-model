@@ -4,7 +4,7 @@
     { "@language": "en-GB" }
   ],
   "@type": "Recipe",
-  "schemaVersion": "foodfold/0.6",
+  "schemaVersion": "food-object-model/0.7",
   "name": "Falafel with tahini sauce",
   "description": "Crisp chickpea falafel with a lemony tahini sauce. Soak the chickpeas the night before.",
   "author": {

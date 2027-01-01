@@ -1,4 +1,4 @@
-# Foodfold: draft 0.6
+# Food Object Model: draft 0.7
 
 An open format for sharing foods, recipes and lists between apps.
 
@@ -31,7 +31,7 @@ An entry has the same shape wherever it appears. This one is a serving of soup, 
 
 All of these are [existing schema.org terms](https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/schema.ttl). `HowToSupply` is an awkward name for something on a shopping list, but it is the schema.org list entry that carries a quantity, and using it avoids inventing a vocabulary.
 
-A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `foodfold/0.6`.
+A file holds one food, recipe or list. It starts with a `@context` that gives the vocabulary and the [language](#languages), and `schemaVersion` set to `food-object-model/0.7`.
 
 ## Languages
 
@@ -239,7 +239,7 @@ A 400 g tin of chickpeas holds about 240 g of chickpeas. The total weight is wha
 
 The seven example files (four recipes, a food, a meal and a shopping list) pass the checker, `check_food.py`, which uses the schema in `schema/food.schema.json`. Run it with `python3 check_food.py examples/*.json`.
 
-The checker also accepts files marked `foodfold/0.5`, `food-interchange/0.4` or `food-interchange/0.3`, and checks each against the rules of its own version. Versions 0.3 and 0.4 used the working name, Food Interchange Standard. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+The checker also accepts files marked `foodfold/0.6`, `foodfold/0.5`, `food-interchange/0.4` or `food-interchange/0.3`, and checks each against the rules of its own version. Versions 0.5 and 0.6 used the name Foodfold, and versions 0.3 and 0.4 used the working name, Food Interchange Standard. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Left for later versions
 
