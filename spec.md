@@ -71,6 +71,24 @@ Every food has a `name`. The more precisely it is identified, the more an app ca
 | Brand and name | `brand` and `name` | A likely match, for the user to confirm |
 | Name only | `name` | A search |
 
+A food code goes in `identifier`, which is a list because a food can have a code in more than one database. `propertyID` says which database, and `value` is the code as text. The code here is invented:
+
+```json
+{
+  "@type": "Product",
+  "name": "carrot, raw",
+  "identifier": [
+    { "@type": "PropertyValue", "propertyID": "fdc", "value": "0000000" }
+  ]
+}
+```
+
+| `propertyID` | Database |
+| --- | --- |
+| `cofid` | McCance and Widdowson's Composition of Foods Integrated Dataset, from the UK |
+| `fdc` | FoodData Central, from the US Department of Agriculture |
+| `foodon` | FoodOn, an international food ontology |
+
 A recipe is identified by its web address in `@id`. Inside another entry, it is either included whole or given as a name and address.
 
 ## Nutrition of a food

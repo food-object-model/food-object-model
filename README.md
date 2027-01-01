@@ -25,6 +25,20 @@ The standard describes any food, and wraps it in an entry that says how much of 
 
 The plan is a family of modules that can be adopted separately: Product, Nutrition, Recipe, List and Diary. Diary is not drafted yet. The reasons behind the design are in [docs/decisions.md](docs/decisions.md).
 
+## How it compares
+
+Other open formats overlap with this one, and each suits different needs. This is how they stood on 1 January 2027:
+
+| Format | What it does well | What is different here |
+| --- | --- | --- |
+| [schema.org Recipe](https://schema.org/Recipe) | Recipe sites already publish it, and search engines and recipe apps read it | This standard builds on it. Each ingredient line is also data: an amount, a unit and a food |
+| [FoodJSON](https://foodjson.org) (draft 0.3) | Foods, recipes and a diary of what was eaten or planned, in one file. It has detailed nutrients for every ingredient, allergens, optional ingredients and names in several languages | Files use schema.org terms throughout. There are shopping lists, tinned food has both a total and a drained weight, and recipe steps can be translated. There is no diary yet |
+| [Cooklang](https://cooklang.org) | Recipes written and read as plain text | Files are data for apps to exchange, and can identify a food by barcode or food code |
+
+If you need a food diary or detailed nutrients for each ingredient today, look at FoodJSON first. If you need recipes, meals and shopping lists that stay close to what recipe sites already publish, this standard may suit you better.
+
+If something here is wrong or out of date, please open an issue.
+
 ## Write a recipe file
 
 This section is enough for a person, an app or an AI assistant to write a valid recipe. [spec.md](spec.md) has the full rules, including foods, meals, shopping lists and translations.
