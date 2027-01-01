@@ -136,6 +136,7 @@ It goes in `nutrition`, and every figure is for one serving: the total for all t
 - Tins and packs of a known size give their total weight: two 400 g tins are 800 `GRM`.
 - If liquid is drained off before use, as with tinned beans, the amount is still the total weight, and `valueReference` gives the drained weight (see below).
 - Preparation, such as `finely chopped`, goes in the entry's `description`, because it describes this use of the food and not the food itself.
+- Words that change which food it is stay in the food's `name`, such as fresh, dried, tinned, frozen, smoked or ground. `fresh parsley` and `dried parsley` are different foods, with different weights and nutrition. If the ingredient line has such a word, the `name` has it too.
 
 ### Drained weight
 
